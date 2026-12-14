@@ -53,7 +53,7 @@
         ]
       },
       {
-        "source": "/@(favicon.svg|robots.txt)",
+        "source": "/@(favicon.svg|robots.txt|icons/**)",
         "headers": [
           {
             "key": "Cache-Control",
