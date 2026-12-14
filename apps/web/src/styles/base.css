@@ -129,3 +129,8 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+.loading {
+  margin: 2rem 0;
+  color: var(--ink-soft);
+}
