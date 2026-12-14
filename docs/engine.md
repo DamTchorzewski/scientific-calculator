@@ -2,12 +2,15 @@
 
 The expression language and the API of the engine in `packages/engine`. Why it is built this way:
 [ADR 0002](adr/0002-own-pratt-parser-on-decimal-js.md), [ADR 0003](adr/0003-bigint-words-for-programmer-mode.md),
-[ADR 0006](adr/0006-publish-the-engine-as-an-npm-package.md). Implemented in milestone M1 ([plan.md](plan.md)).
+[ADR 0006](adr/0006-publish-the-engine-as-an-npm-package.md). Built in milestone M1 ([plan.md](plan.md)); the tests
+next to each file in `packages/engine/src` are the executable version of this page.
 
 ## Numbers
 
 `42`, `3.14`, `.5`, `1e10`, `1.2E-3`. Results are exact decimals with 50 significant digits; `format` rounds to 15 for
-display and writes very large or small values as `1.5e20`, which the parser reads back.
+display and writes values from 10^15 up or below 10^-7 as `1.5e20` or `1.2e-8`, which the parser reads back.
+Transcendental results (roots, logarithms, trigonometry) are rounded to 40 digits and values within 1e-40 of zero
+become 0, so `sin(π) = 0` and `cbrt(27) = 3`.
 
 ## Operators, from loosest to tightest
 
@@ -25,10 +28,12 @@ Two number literals in a row (`2 3`) are an error, not a product.
 
 - Trigonometry in the chosen angle unit (`deg`, `rad`, `grad`): `sin cos tan asin acos atan`, hyperbolic
   `sinh cosh tanh asinh acosh atanh` (not affected by the angle unit).
-- `sqrt` (`√`), `cbrt` (`∛`), `root(x, n)`, `ln`, `log` (base 10), `log(x, b)` (base `b`), `log2`, `exp`, `abs`,
+- `n!` for whole numbers up to 20000; `sqrt` (`√`), `cbrt` (`∛`), `root(x, n)` (real odd roots of negatives), `ln`, `log` (base 10), `log(x, b)` (base `b`), `log2`, `exp`, `abs`,
   `floor`, `ceil`, `round`, `sign`, `nCr(n, r)`, `nPr(n, r)`, `gcd`, `lcm`, `min`, `max`.
 - Constants: `pi` / `π`, `e`, `tau` / `τ`, `phi` / `φ`; `ans` is the previous result when the caller passes it.
-- An unknown name made of known ones is split: `pix` with a variable `x` is `pi·x`.
+- Other spellings: `arcsin arccos arctan`, `lg` (log), `sgn`, `comb` (nCr), `perm` (nPr). Names are case-insensitive.
+- An unknown name made of known ones is split: `pix` with a variable `x` is `pi·x`, `sinx` is `sin(x)`.
+- `parse(input, { autoCloseBrackets: true })` closes brackets left open at the end, like a pocket calculator.
 
 ## Errors
 
@@ -40,7 +45,7 @@ Two number literals in a row (`2 3`) are an error, not a product.
 | `unknown-name`   | `foo(2)`                                                     |
 | `domain`         | `sqrt(-1)`, `ln(0)`, `asin(2)`, `tan(90)` in degrees, `2.5!` |
 | `divide-by-zero` | `1/0`, `5 mod 0`                                             |
-| `overflow`       | `1e9000000000000000`                                         |
+| `overflow`       | `10^(10^20)`, `100000!`                                      |
 
 ## Programmer mode
 
@@ -59,3 +64,6 @@ format(evaluate("sin(30)", { angle: "deg" })); // "0.5"
 const f = compile("x^2 - 1", { variables: ["x"] }); // (scope) => number, for graphs
 f({ x: 3 }); // 8
 ```
+
+`compile` never throws while evaluating: a domain error or overflow gives `NaN`, which graphs draw as a gap.
+Names are looked up as own properties only, so `constructor` or `__proto__` never reach `Object.prototype`.
