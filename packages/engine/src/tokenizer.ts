@@ -1,6 +1,7 @@
 import { CalcError } from "./errors";
 
-export type TokenType = "number" | "name" | "operator" | "lparen" | "rparen" | "comma" | "eof";
+export type TokenType =
+  "number" | "name" | "operator" | "lparen" | "rparen" | "lbracket" | "rbracket" | "comma" | "eof";
 
 export interface Token {
   type: TokenType;
@@ -102,13 +103,14 @@ export function tokenize(input: string): Token[] {
       continue;
     }
 
-    if (c === "(" || c === "[") {
-      push("lparen", "(", start, i + 1);
+    if (c === "(" || c === ")") {
+      push(c === "(" ? "lparen" : "rparen", c, start, i + 1);
       i++;
       continue;
     }
-    if (c === ")" || c === "]") {
-      push("rparen", ")", start, i + 1);
+    // Square brackets build lists and matrices: [1, 2, 3], [[1, 2], [3, 4]].
+    if (c === "[" || c === "]") {
+      push(c === "[" ? "lbracket" : "rbracket", c, start, i + 1);
       i++;
       continue;
     }

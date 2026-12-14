@@ -3,6 +3,7 @@ import type { Node } from "./ast";
 import { clean, Decimal, E, PHI, PI, TAU, toDecimal, type DecimalInput } from "./decimal";
 import { CalcError } from "./errors";
 import { DECIMAL_FUNCTIONS, factorial, nthRoot } from "./functions";
+import { VALUE_FUNCTIONS } from "./names";
 import { parse, type ParseOptions } from "./parser";
 
 export interface EvaluateOptions extends Omit<ParseOptions, "variables"> {
@@ -14,7 +15,12 @@ export interface EvaluateOptions extends Omit<ParseOptions, "variables"> {
   scope?: Readonly<Record<string, DecimalInput>>;
 }
 
-const CONSTANT_VALUES: Readonly<Record<string, Decimal>> = { pi: PI, e: E, tau: TAU, phi: PHI };
+export const CONSTANT_VALUES: Readonly<Record<string, Decimal>> = {
+  pi: PI,
+  e: E,
+  tau: TAU,
+  phi: PHI,
+};
 
 /** Evaluates an expression (or a parsed tree) exactly with 50 significant digits. Throws CalcError. */
 export function evaluate(input: string | Node, options: EvaluateOptions = {}): Decimal {
@@ -69,76 +75,107 @@ function evaluateNode(node: Node, context: Context): Decimal {
       }
       return value;
     }
-    case "unary": {
-      const arg = evaluateNode(node.arg, context);
-      switch (node.op) {
-        case "-":
-          return arg.neg();
-        case "+":
-          return arg;
-        case "√":
-          return DECIMAL_FUNCTIONS.sqrt?.([arg], context.angle, node) ?? arg;
-        case "∛":
-          return clean(arg.cbrt());
-      }
-      break;
-    }
-    case "postfix": {
-      const arg = evaluateNode(node.arg, context);
-      return node.op === "!" ? factorial(arg, node) : arg.div(100);
-    }
-    case "binary": {
-      const left = evaluateNode(node.left, context);
-      const right = evaluateNode(node.right, context);
-      switch (node.op) {
-        case "+":
-          return finite(left.plus(right), node);
-        case "-":
-          return finite(left.minus(right), node);
-        case "*":
-          return finite(left.times(right), node);
-        case "/":
-          if (right.isZero()) {
-            throw new CalcError(
-              "divide-by-zero",
-              "Division by zero",
-              node.right.start,
-              node.right.end,
-            );
-          }
-          return finite(left.div(right), node);
-        case "mod":
-          if (right.isZero()) {
-            throw new CalcError(
-              "divide-by-zero",
-              "mod 0 is undefined",
-              node.right.start,
-              node.right.end,
-            );
-          }
-          return left.mod(right);
-        case "^":
-          return power(left, right, node);
-      }
-      break;
-    }
-    case "call": {
-      const fn = Object.hasOwn(DECIMAL_FUNCTIONS, node.name)
-        ? DECIMAL_FUNCTIONS[node.name]
-        : undefined;
-      if (!fn) {
+    case "unary":
+      return realUnary(node.op, evaluateNode(node.arg, context), node, context.angle);
+    case "postfix":
+      return realPostfix(node.op, evaluateNode(node.arg, context), node);
+    case "binary":
+      return realBinary(
+        node.op,
+        evaluateNode(node.left, context),
+        evaluateNode(node.right, context),
+        node,
+      );
+    case "call":
+      if (VALUE_FUNCTIONS.has(node.name)) {
         throw new CalcError(
-          "unknown-name",
-          `Unknown function “${node.name}”`,
+          "domain",
+          `${node.name} does not give one number: use calculate()`,
           node.start,
           node.end,
         );
       }
-      const args = node.args.map((arg) => evaluateNode(arg, context));
-      return finite(fn(args, context.angle, node), node);
-    }
+      return realCall(
+        node.name,
+        node.args.map((arg) => evaluateNode(arg, context)),
+        context.angle,
+        node,
+      );
+    case "list":
+      throw new CalcError(
+        "domain",
+        "A list is not one number: use calculate()",
+        node.start,
+        node.end,
+      );
   }
-  throw new CalcError("syntax", "Unsupported expression");
+}
+
+type UnaryNode = Extract<Node, { type: "unary" }>;
+type PostfixNode = Extract<Node, { type: "postfix" }>;
+type BinaryNode = Extract<Node, { type: "binary" }>;
+
+/** A prefix operator on a real number. */
+export function realUnary(
+  op: UnaryNode["op"],
+  arg: Decimal,
+  node: Node,
+  angle: AngleUnit,
+): Decimal {
+  switch (op) {
+    case "-":
+      return arg.neg();
+    case "+":
+      return arg;
+    case "√":
+      return realCall("sqrt", [arg], angle, node);
+    case "∛":
+      return clean(arg.cbrt());
+  }
+}
+
+/** `n!` or `x%` on a real number. */
+export function realPostfix(op: PostfixNode["op"], arg: Decimal, node: Node): Decimal {
+  return op === "!" ? factorial(arg, node) : arg.div(100);
+}
+
+/** A binary operator on two real numbers. */
+export function realBinary(
+  op: BinaryNode["op"],
+  left: Decimal,
+  right: Decimal,
+  node: Node,
+): Decimal {
+  const rightSide = node.type === "binary" ? node.right : node;
+  switch (op) {
+    case "+":
+      return finite(left.plus(right), node);
+    case "-":
+      return finite(left.minus(right), node);
+    case "*":
+      return finite(left.times(right), node);
+    case "/":
+      if (right.isZero()) {
+        throw new CalcError("divide-by-zero", "Division by zero", rightSide.start, rightSide.end);
+      }
+      return finite(left.div(right), node);
+    case "mod":
+      if (right.isZero()) {
+        throw new CalcError("divide-by-zero", "mod 0 is undefined", rightSide.start, rightSide.end);
+      }
+      return left.mod(right);
+    case "^":
+      return power(left, right, node);
+  }
+}
+
+/** A function of real numbers by its canonical name. */
+export function realCall(name: string, args: Decimal[], angle: AngleUnit, node: Node): Decimal {
+  const fn = Object.hasOwn(DECIMAL_FUNCTIONS, name) ? DECIMAL_FUNCTIONS[name] : undefined;
+  if (!fn) {
+    throw new CalcError("unknown-name", `Unknown function “${name}”`, node.start, node.end);
+  }
+  return finite(fn(args, angle, node), node);
 }
 
 function power(base: Decimal, exponent: Decimal, node: Node): Decimal {

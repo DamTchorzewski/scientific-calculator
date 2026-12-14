@@ -2,11 +2,20 @@
 
 export type { AngleUnit } from "./angle";
 export type { Node } from "./ast";
+export {
+  calculate,
+  formatValue,
+  isAssignableName,
+  type CalculateOptions,
+  type CalculateResult,
+  type FormatValueOptions,
+  type Value,
+} from "./calculate";
 export { compile, type CompiledFunction, type CompileOptions } from "./compile";
 export { Decimal, type DecimalInput } from "./decimal";
 export { CalcError, type CalcErrorCode } from "./errors";
 export { evaluate, type EvaluateOptions } from "./evaluate";
-export { format, type FormatOptions } from "./format";
+export { format, type FormatOptions, type Notation } from "./format";
 export { CONSTANTS, FUNCTION_ARITY } from "./names";
 export { parse, type ParseOptions } from "./parser";
 export {

@@ -45,13 +45,13 @@ describe("tokenize", () => {
     expect(values("SIN(PI)")).toEqual(["name:sin", "lparen:(", "name:pi", "rparen:)", "eof:"]);
   });
 
-  it("accepts square brackets and semicolons", () => {
+  it("reads square brackets as list brackets and semicolons as commas", () => {
     expect(values("[1;2]")).toEqual([
-      "lparen:(",
+      "lbracket:[",
       "number:1",
       "comma:,",
       "number:2",
-      "rparen:)",
+      "rbracket:]",
       "eof:",
     ]);
   });

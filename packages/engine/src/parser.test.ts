@@ -18,6 +18,8 @@ function show(node: Node): string {
       return `(${show(node.left)} ${node.op} ${show(node.right)})`;
     case "call":
       return `${node.name}(${node.args.map(show).join(", ")})`;
+    case "list":
+      return `[${node.items.map(show).join(", ")}]`;
   }
 }
 
@@ -148,5 +150,24 @@ describe("parse: errors", () => {
 
   it("does not know x unless it is declared", () => {
     expect(() => parse("2x")).toThrow(CalcError);
+  });
+});
+
+describe("parse: lists and matrices", () => {
+  it.each([
+    ["[1, 2, 3]", "[1, 2, 3]"],
+    ["[[1, 2], [3, 4]]", "[[1, 2], [3, 4]]"],
+    ["2[1; 2]", "(2 * [1, 2])"],
+    ["[x+1, 2y]", "[(x + 1), (2 * y)]"],
+  ])("%s → %s", (input, expected) => {
+    expect(tree(input)).toBe(expected);
+  });
+
+  it.each([["[1, 2"], ["[]"], ["1]"], ["[1, 2)"], ["[1,]"]])("%s is a syntax error", (input) => {
+    expect(() => parse(input)).toThrow(CalcError);
+  });
+
+  it("closes an open list when asked", () => {
+    expect(show(parse("[1, 2", { autoCloseBrackets: true }))).toBe("[1, 2]");
   });
 });

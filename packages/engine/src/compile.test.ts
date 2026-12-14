@@ -63,3 +63,11 @@ describe("compile", () => {
     expect(performance.now() - started).toBeLessThan(500);
   });
 });
+
+describe("compile: statistics and lists", () => {
+  it("computes statistics in floating point and gives NaN for lists", () => {
+    expect(compile("mean(1, 2, x)", { variables: ["x"] })({ x: 6 })).toBe(3);
+    expect(compile("stdev(2, 4, 4, 4, 5, 5, 7, 9)")()).toBeCloseTo(2.138, 3);
+    expect(compile("[1, 2]")()).toBeNaN();
+  });
+});

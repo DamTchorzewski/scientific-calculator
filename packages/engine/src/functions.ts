@@ -27,7 +27,7 @@ function toRadians(x: Decimal, unit: AngleUnit): Decimal {
     .div(turn / 2);
 }
 
-function fromRadians(x: Decimal, unit: AngleUnit): Decimal {
+export function fromRadians(x: Decimal, unit: AngleUnit): Decimal {
   if (unit === "rad") return x;
   return x.times(unit === "deg" ? 180 : 200).div(PI);
 }
@@ -168,4 +168,35 @@ export const DECIMAL_FUNCTIONS: Readonly<Record<string, DecimalFunction>> = {
       ),
   min: (args) => Decimal.min(...args),
   max: (args) => Decimal.max(...args),
+  sum: (args) => sum(args),
+  count: (args) => new Decimal(args.length),
+  mean: (args) => sum(args).div(args.length),
+  median: (args) => {
+    const sorted = [...args].sort((a, b) => a.comparedTo(b));
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 === 1
+      ? (sorted[middle] as Decimal)
+      : (sorted[middle - 1] as Decimal).plus(sorted[middle] as Decimal).div(2);
+  },
+  var: (args, _a, site) => variance(args, true, site),
+  pvar: (args, _a, site) => variance(args, false, site),
+  stdev: (args, _a, site) => clean(variance(args, true, site).sqrt()),
+  pstdev: (args, _a, site) => clean(variance(args, false, site).sqrt()),
+  // A real number is its own real part and conjugate; its argument is 0 or a half turn.
+  re: unary((x) => x),
+  im: unary(() => new Decimal(0)),
+  conj: unary((x) => x),
+  arg: unary((x, a) => (x.isNegative() ? fromRadians(PI, a) : new Decimal(0))),
 };
+
+function sum(values: Decimal[]): Decimal {
+  return values.reduce((a, b) => a.plus(b), new Decimal(0));
+}
+
+/** The variance: of a sample (divided by n − 1) or of a whole population (divided by n). */
+function variance(values: Decimal[], sample: boolean, site: CallSite): Decimal {
+  const n = values.length - (sample ? 1 : 0);
+  if (n < 1) domain(site, "The sample variance needs at least two values");
+  const mean = sum(values).div(values.length);
+  return sum(values.map((x) => x.minus(mean).pow(2))).div(n);
+}

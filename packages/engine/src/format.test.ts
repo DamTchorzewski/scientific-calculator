@@ -49,3 +49,29 @@ describe("format", () => {
     },
   );
 });
+
+describe("format: notation", () => {
+  it.each([
+    ["12345", "12.345e3"],
+    ["0.00012", "120e-6"],
+    ["1", "1"],
+    ["999", "999"],
+    ["1000", "1e3"],
+    ["-4500000", "-4.5e6"],
+  ])("engineering %s → %s", (input, expected) => {
+    expect(format(input, { notation: "engineering" })).toBe(expected);
+  });
+
+  it.each([
+    ["12345", "1.2345e4"],
+    ["0.5", "5e-1"],
+    ["1", "1e0"],
+  ])("scientific %s → %s", (input, expected) => {
+    expect(format(input, { notation: "scientific" })).toBe(expected);
+  });
+
+  it("keeps zero plain", () => {
+    expect(format(0, { notation: "engineering" })).toBe("0");
+    expect(format(0, { notation: "scientific" })).toBe("0");
+  });
+});

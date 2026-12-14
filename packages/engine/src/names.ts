@@ -30,7 +30,29 @@ export const FUNCTION_ARITY: Readonly<Record<string, readonly [number, number]>>
   lcm: [2, Infinity],
   min: [1, Infinity],
   max: [1, Infinity],
+  // Statistics: several numbers or a list, `mean(1, 2, 3)` or `mean([1, 2, 3])`.
+  sum: [1, Infinity],
+  count: [1, Infinity],
+  mean: [1, Infinity],
+  median: [1, Infinity],
+  var: [1, Infinity],
+  pvar: [1, Infinity],
+  stdev: [1, Infinity],
+  pstdev: [1, Infinity],
+  // Complex numbers.
+  re: [1, 1],
+  im: [1, 1],
+  conj: [1, 1],
+  arg: [1, 1],
+  // Values that are not one real number: the roots of a quadratic, matrices.
+  quad: [3, 3],
+  det: [1, 1],
+  inv: [1, 1],
+  transpose: [1, 1],
 };
+
+/** Functions whose result is not one real number: `calculate` has them, `evaluate` and `compile` do not. */
+export const VALUE_FUNCTIONS = new Set(["quad", "det", "inv", "transpose"]);
 
 /** Other spellings of a function name. */
 export const FUNCTION_ALIASES: Readonly<Record<string, string>> = {
@@ -41,6 +63,10 @@ export const FUNCTION_ALIASES: Readonly<Record<string, string>> = {
   sgn: "sign",
   comb: "ncr",
   perm: "npr",
+  avg: "mean",
+  average: "mean",
+  stddev: "stdev",
+  trans: "transpose",
 };
 
 export const CONSTANTS = ["pi", "e", "tau", "phi"] as const;
