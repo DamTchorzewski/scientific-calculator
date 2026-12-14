@@ -1,0 +1,58 @@
+{
+  "name": "@damreboot/calc-engine",
+  "version": "0.0.0",
+  "description": "Expression parser and evaluator with exact decimal math (decimal.js), angle modes, and a 64-bit programmer mode. No eval.",
+  "author": "DamReboot IT Damian Chabracki",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "calculator",
+    "expression-parser",
+    "pratt-parser",
+    "decimal",
+    "math",
+    "bigint",
+    "scientific-calculator"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DamTchorzewski/scientific-calculator.git",
+    "directory": "packages/engine"
+  },
+  "homepage": "https://github.com/DamTchorzewski/scientific-calculator/blob/main/docs/engine.md",
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
