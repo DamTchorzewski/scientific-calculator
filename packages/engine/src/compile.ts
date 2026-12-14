@@ -105,7 +105,32 @@ const FLOAT_FUNCTIONS: Readonly<Record<string, FloatFunction>> = {
   lcm: (args) => args.reduce((a, b) => (a === 0 || b === 0 ? 0 : Math.abs(a * b) / gcd(a, b))),
   min: (args) => Math.min(...args),
   max: (args) => Math.max(...args),
+  sum: (args) => args.reduce((a, b) => a + b, 0),
+  count: (args) => args.length,
+  mean: (args) => args.reduce((a, b) => a + b, 0) / args.length,
+  median: (args) => {
+    const sorted = [...args].sort((a, b) => a - b);
+    const m = Math.floor(sorted.length / 2);
+    return sorted.length % 2
+      ? (sorted[m] ?? NaN)
+      : ((sorted[m - 1] ?? NaN) + (sorted[m] ?? NaN)) / 2;
+  },
+  var: (args) => variance(args, 1),
+  pvar: (args) => variance(args, 0),
+  stdev: (args) => Math.sqrt(variance(args, 1)),
+  pstdev: (args) => Math.sqrt(variance(args, 0)),
+  re: one((x) => x),
+  im: one(() => 0),
+  conj: one((x) => x),
+  arg: one((x, k) => (x < 0 ? Math.PI / k : 0)),
 };
+
+function variance(values: number[], correction: number): number {
+  const n = values.length - correction;
+  if (n < 1) return NaN;
+  const mean = values.reduce((a, b) => a + b, 0) / values.length;
+  return values.reduce((a, x) => a + (x - mean) ** 2, 0) / n;
+}
 
 const TO_RADIANS: Record<AngleUnit, number> = { rad: 1, deg: Math.PI / 180, grad: Math.PI / 200 };
 
@@ -185,6 +210,8 @@ export function compile(input: string | Node, options: CompileOptions = {}): Com
         }
         break;
       }
+      case "list":
+        return () => NaN;
       case "call": {
         const fn = Object.hasOwn(FLOAT_FUNCTIONS, node.name)
           ? FLOAT_FUNCTIONS[node.name]

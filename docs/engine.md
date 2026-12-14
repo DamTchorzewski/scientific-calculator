@@ -35,6 +35,32 @@ Two number literals in a row (`2 3`) are an error, not a product.
 - An unknown name made of known ones is split: `pix` with a variable `x` is `pi·x`, `sinx` is `sin(x)`.
 - `parse(input, { autoCloseBrackets: true })` closes brackets left open at the end, like a pocket calculator.
 
+## Values: complex numbers, lists, matrices, variables
+
+`calculate(input, options)` is `evaluate` with more kinds of values. It returns `{ value, assigned? }` where
+`value` is a `Value`: `{ kind: "number" }`, `{ kind: "complex", re, im }`, `{ kind: "list", items }` or
+`{ kind: "matrix", rows }`. `formatValue(value, { notation, separator })` writes it back as valid input.
+
+- **Variables**: `x = 12` returns `assigned: "x"`; the caller keeps the value and passes it back in `scope`, then
+  `2x + 5` is 29. Built-in names (`pi`, `e`, `i`, `ans`, functions, `mod`) cannot be assigned.
+- **Complex numbers**: `i` is the imaginary unit, `(2+3i)(1-i) = 5 + i`. `+ − × ÷ ^`, `abs`, `arg` (in the angle
+  unit), `conj`, `re`, `im`, `sqrt`, `exp`, `ln`, `log`, `root` work on them; other functions are real only. With
+  `complex: true`, real input that has no real result gives a complex one: `sqrt(-4) = 2i`, `ln(-1) = πi`.
+- **Quadratic equations**: `quad(a, b, c)` lists the roots of a·x² + b·x + c, real or complex: `quad(1, 2, 5)` is
+  `[-1 + 2i, -1 - 2i]`.
+- **Statistics**: `sum count mean median var pvar stdev pstdev min max` take numbers, lists or matrices:
+  `mean([2, 4, 9]) = 5`. `var` and `stdev` are of a sample (n − 1), `pvar` and `pstdev` of a population (n).
+- **Lists**: `[1, 2, 3]`; `+ −` element by element, `× ÷` by a number.
+- **Matrices** up to 6×6: `[[1, 2], [3, 4]]`; `+ − ×`, a number times a matrix, `M^n` for a whole `n` (`M^-1` is
+  the inverse), `det`, `inv`, `transpose`. Determinants are exact for decimal entries.
+
+`evaluate` and `compile` stay real-only: a list, a matrix or `quad` there is a `domain` error (`NaN` in `compile`).
+
+## Notation
+
+`format(value, { notation })`: `auto` (default) as above, `scientific` always `1.2345e4`, `engineering` an exponent
+that is a multiple of 3, `12.345e3`.
+
 ## Errors
 
 `CalcError` with `code` and the `start`/`end` position of the cause in the input:

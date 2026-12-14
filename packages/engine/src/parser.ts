@@ -50,7 +50,7 @@ class Parser {
     if (this.#peek().type === "eof") throw new CalcError("syntax", "The expression is empty", 0, 0);
     const node = this.#expression(0);
     const next = this.#peek();
-    if (next.type === "rparen") {
+    if (next.type === "rparen" || next.type === "rbracket") {
       throw new CalcError("syntax", "This bracket closes nothing", next.start, next.end);
     }
     if (next.type !== "eof") {
@@ -138,7 +138,8 @@ class Parser {
         }
         return BP.multiplicative;
       case "lparen":
-        return BP.multiplicative; // 2(3), (1)(2)
+      case "lbracket":
+        return BP.multiplicative; // 2(3), (1)(2), 2[1, 2]
       default:
         return 0;
     }
@@ -197,7 +198,12 @@ class Parser {
   /** The right operand of a binary operator, with a clear message when it is missing. */
   #operand(power: number, operator: Token): Node {
     const next = this.#peek();
-    if (next.type === "eof" || next.type === "rparen" || next.type === "comma") {
+    if (
+      next.type === "eof" ||
+      next.type === "rparen" ||
+      next.type === "rbracket" ||
+      next.type === "comma"
+    ) {
       throw new CalcError(
         "syntax",
         `“${operator.value}” needs a number after it`,
@@ -224,6 +230,37 @@ class Parser {
           ? { ...inner, start: token.start, end, grouped: true }
           : { ...inner, start: token.start, end };
       }
+      case "lbracket": {
+        const items: Node[] = [];
+        if (this.#peek().type !== "rbracket") {
+          for (;;) {
+            items.push(this.#expression(0));
+            if (this.#peek().type !== "comma") break;
+            this.#next();
+          }
+        }
+        const close = this.#peek();
+        if (close.type !== "rbracket") {
+          if (close.type === "eof" && this.#autoClose) {
+            return { type: "list", items, start: token.start, end: close.end };
+          }
+          throw new CalcError(
+            "syntax",
+            close.type === "eof"
+              ? "A square bracket is not closed"
+              : `Expected “]” instead of “${close.value}”`,
+            close.type === "eof" ? token.start : close.start,
+            close.type === "eof" ? token.end : close.end,
+          );
+        }
+        this.#next();
+        if (items.length === 0) {
+          throw new CalcError("syntax", "The list is empty", token.start, close.end);
+        }
+        return { type: "list", items, start: token.start, end: close.end };
+      }
+      case "rbracket":
+        throw new CalcError("syntax", "This bracket closes nothing", token.start, token.end);
       case "operator":
         if (
           token.value === "-" ||

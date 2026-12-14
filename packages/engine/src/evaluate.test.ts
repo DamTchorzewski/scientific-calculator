@@ -270,3 +270,25 @@ describe("errors", () => {
     expect(errorCode("__proto__")).toBe("unknown-name");
   });
 });
+
+describe("statistics and complex helpers on real numbers", () => {
+  it.each([
+    ["mean(1, 2, 3)", "2"],
+    ["median(3, 1, 2)", "2"],
+    ["pstdev(1, 3)", "1"],
+    ["sum(1, 2, 3.5)", "6.5"],
+    ["re(5)", "5"],
+    ["im(5)", "0"],
+    ["conj(5)", "5"],
+  ])("%s = %s", (input, expected) => {
+    expect(calc(input)).toBe(expected);
+  });
+
+  it("gives the argument of a negative number as a half turn", () => {
+    expect(calc("arg(-2)", "deg")).toBe("180");
+  });
+
+  it.each([["[1, 2]"], ["quad(1, 2, 1)"], ["det([[1]])"]])("%s is not one number", (input) => {
+    expect(errorCode(input)).toBe("domain");
+  });
+});
