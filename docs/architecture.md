@@ -36,9 +36,18 @@ firebase.json              hosting: headers, CSP, caching, SPA rewrite (also use
    region; the full value is kept as `Ans`.
 4. History, memory, the angle unit and the theme are saved to `localStorage` on change; nothing is sent anywhere.
 
-Graphs compile the AST to a `(x: number) => number` function and sample it for uPlot
-([ADR 0004](adr/0004-uplot-for-function-graphs.md)); the converter uses `convert`
-([ADR 0005](adr/0005-convert-library-for-units.md)).
+Graphs compile the AST to a `(x: number) => number` function, sample it once per pixel column into a scene and draw
+that scene on a canvas or write it as SVG; zeros and intersections come from sign changes refined by bisection
+([ADR 0007](adr/0007-own-canvas-renderer-for-graphs.md)). The converter multiplies exact factors evaluated by the
+engine ([ADR 0008](adr/0008-own-exact-unit-table.md)). The basic and scientific modes use `calculate`, which adds
+complex numbers, lists, matrices and variables on top of the decimal evaluator.
+
+## Offline
+
+A Vite plugin writes `dist/sw.js` after the build with every file of the build in its precache list; the cache name
+is a hash of the files. The programmer, graph and converter screens are separate chunks loaded when opened, and the
+service worker keeps them too, so every mode works offline after the first visit
+([ADR 0009](adr/0009-own-service-worker-generated-at-build.md)).
 
 ## The engine as a package
 
