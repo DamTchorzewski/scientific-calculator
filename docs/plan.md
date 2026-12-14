@@ -107,6 +107,23 @@ Each milestone is one working branch; several milestones may share one pull requ
 | M6  | `feat/pwa-offline`     | service worker, manifest, icons, offline cache, update prompt                                                                                                                                                                                                                    | e2e reloads offline and calculates                                 |
 | M7  | `chore/launch`         | performance and a11y pass, README, docs, engine ready to publish, `v1.0.0`                                                                                                                                                                                                       | `open-source.md` launch checklist complete                         |
 
+## Gaps against the standards (review of 2026-12-14)
+
+A pass over `reops/standards` and the owner's feature list after M5. Each gap names the milestone that closes it.
+
+| Gap                                                                                                                         | Standard                | Closed in |
+| --------------------------------------------------------------------------------------------------------------------------- | ----------------------- | --------- |
+| `.env.example` lacks the three-line comment per name; `FIREBASE_SERVICE_ACCOUNT` and `SSL_MIN_DAYS` are read but not listed | `env.md`                | M6        |
+| no service worker, manifest or icons; no offline e2e test; no update prompt                                                 | plan M6                 | M6        |
+| every mode is in the first bundle; graphs, programmer and converter should load on demand                                   | `performance.md`        | M6        |
+| README without the banner, badge row, hero GIF and comparison table of an open-source product                               | `open-source.md`        | M7        |
+| no `docs/images/social-preview.png` (1280 × 640, `tools/readme-images`), no hero GIF                                        | `open-source.md`        | M7        |
+| the engine has no npm README, `private: true` and no `publishConfig`; publishing is an owner step                           | ADR 0006                | M7        |
+| labels for the issue forms and the changelog not created                                                                    | `open-source.md`        | M7        |
+| history not yet scanned for secrets (`gitleaks detect` or `git grep` over `git rev-list --all`)                             | `env.md`, `security.md` | M7        |
+| Lighthouse (Performance ≥ 95, the rest 100) not yet measured on the production build                                        | `performance.md`        | M7        |
+| `chore(release): v1.0.0` with `CHANGELOG.md`; the release PR and tag wait for the owner's word                              | `open-source.md`        | M7        |
+
 ## Risks
 
 | Risk                                                  | Answer                                                                                   |
