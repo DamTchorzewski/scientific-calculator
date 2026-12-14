@@ -142,3 +142,27 @@ describe("toBits", () => {
     expect(toBits(0n).length).toBe(64);
   });
 });
+
+describe("evaluateProgrammer: rotation", () => {
+  const byte = { wordSize: 8 as const, signed: false };
+  it.each([
+    ["0b10000001 rol 1", 0b00000011n],
+    ["0b10000001 ror 1", 0b11000000n],
+    ["0b00000001 ror 1", 0b10000000n],
+    ["0x0F rol 4", 0xf0n],
+    ["0xF0 rol 12", 0x0fn],
+    ["5 rol 0", 5n],
+    ["5 rol 8", 5n],
+    ["1 rol -1", 0x80n],
+  ])("%s", (input, expected) => {
+    expect(evaluateProgrammer(input, byte)).toBe(expected);
+  });
+
+  it("keeps the sign bit meaning for signed words", () => {
+    expect(evaluateProgrammer("1 ror 1", { wordSize: 8, signed: true })).toBe(-128n);
+    expect(evaluateProgrammer("-1 rol 3", { wordSize: 16 })).toBe(-1n);
+    expect(evaluateProgrammer("0x8000000000000000 rol 1", { wordSize: 64, signed: false })).toBe(
+      1n,
+    );
+  });
+});
