@@ -5,8 +5,8 @@ What works, what waits, what is missing, per milestone of [plan.md](plan.md). As
 | Milestone | Branch                 | State       | Notes                                                                  |
 | --------- | ---------------------- | ----------- | ---------------------------------------------------------------------- |
 | M0        | `chore/bootstrap`      | done        | tooling, CI, community files, docs and ADRs, app shell with five modes |
-| M1        | `feat/engine`          | in review   | parser, decimal and BigInt evaluators, float compiler, 369 unit tests  |
-| M2        | `feat/calculator-ui`   | not started |                                                                        |
+| M1        | `feat/engine`          | done        | parser, decimal and BigInt evaluators, float compiler                  |
+| M2        | `feat/calculator`      | in review   | complex, matrices, statistics, variables; basic and scientific screens |
 | M3        | `feat/programmer-mode` | not started | the BigInt evaluator is in the engine since M1; the screen is missing  |
 | M4        | `feat/function-graphs` | not started | the float compiler is in the engine since M1                           |
 | M5        | `feat/unit-converter`  | not started |                                                                        |

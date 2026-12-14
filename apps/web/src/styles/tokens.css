@@ -21,6 +21,7 @@
   --display-bg: #1b1d21;
   --display-ink: #f3f0e8;
   --display-soft: #b9b5ab;
+  --display-error: #ff9b8f;
 
   --key: #fbf9f4;
   --key-edge: #cdc5b3;
@@ -49,6 +50,7 @@
   --display-bg: #0a0b0d;
   --display-ink: #ffd9b8;
   --display-soft: #9b8f84;
+  --display-error: #ff8a80;
 
   --key: #22262c;
   --key-edge: #121417;
