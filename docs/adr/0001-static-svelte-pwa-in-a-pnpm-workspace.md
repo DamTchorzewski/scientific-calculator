@@ -16,7 +16,7 @@ other open-source products use Vue (framecraft), .NET, Java and Angular.
 - A **pnpm workspace**: `apps/web` (the app) and `packages/engine` (`@damreboot/calc-engine`, framework-free). The web
   app imports the engine's source through an alias, so development needs no build step.
 - **No server.** A static build on Firebase Hosting (it can set CSP and cache headers, GitHub Pages cannot), made a
-  PWA with `vite-plugin-pwa` in M6.
+  PWA with `vite-plugin-pwa` in M6 (changed by [ADR 0009](0009-own-service-worker-generated-at-build.md)).
 - Plain CSS with custom properties for the two themes, scoped by Svelte; no CSS framework.
 
 ## Consequences
