@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { defineConfig } from "vite";
+import { serviceWorker } from "./build/service-worker";
 
 interface FirebaseHeaders {
   hosting: { headers: { source: string; headers: { key: string; value: string }[] }[] };
@@ -28,7 +29,7 @@ const rootPackage = JSON.parse(
 ) as { version: string };
 
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [svelte(), serviceWorker()],
   define: {
     __APP_VERSION__: JSON.stringify(rootPackage.version),
   },
