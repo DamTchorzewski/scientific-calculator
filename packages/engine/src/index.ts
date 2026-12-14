@@ -1,4 +1,22 @@
-// Public API of @damreboot/calc-engine. The parser and the evaluators arrive in milestone M1 (docs/plan.md).
+// Public API of @damreboot/calc-engine. Everything exported here follows SemVer from 1.0.0 (docs/engine.md).
 
-/** The package name, exported so the scaffold has a testable surface until M1. */
-export const ENGINE_NAME = "@damreboot/calc-engine";
+export type { AngleUnit } from "./angle";
+export type { Node } from "./ast";
+export { compile, type CompiledFunction, type CompileOptions } from "./compile";
+export { Decimal, type DecimalInput } from "./decimal";
+export { CalcError, type CalcErrorCode } from "./errors";
+export { evaluate, type EvaluateOptions } from "./evaluate";
+export { format, type FormatOptions } from "./format";
+export { CONSTANTS, FUNCTION_ARITY } from "./names";
+export { parse, type ParseOptions } from "./parser";
+export {
+  evaluateProgrammer,
+  formatProgrammer,
+  toBits,
+  wrap,
+  type FormatProgrammerOptions,
+  type ProgrammerOptions,
+  type Radix,
+  type WordSize,
+} from "./programmer";
+export { tokenize, type Token, type TokenType } from "./tokenizer";
