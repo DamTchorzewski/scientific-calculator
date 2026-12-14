@@ -8,22 +8,36 @@ mode, function graphs and a unit converter, with no ads and no tracking.**
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00?style=flat&logo=svelte&logoColor=white)](https://svelte.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-> **Status:** `0.x`, being built milestone by milestone ([docs/plan.md](docs/plan.md),
-> [docs/status.md](docs/status.md)). The banner, hero GIF, live demo and comparison table come with the launch
-> (`v1.0.0`).
+> **Status:** feature-complete for `v1.0.0` and private until the launch ([docs/status.md](docs/status.md)). The hero
+> GIF, the live demo link and the comparison table arrive with the launch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-scientific-dark.png" />
+  <img src="docs/images/screenshot-scientific-light.png" alt="The scientific mode with a quadratic, a complex product and a variable in the history" width="960" />
+</picture>
 
 ## Features
 
-Planned for `v1.0.0`; [docs/status.md](docs/status.md) says what is built today.
+- **Exact decimal math**: 50 significant digits inside, so `0.1 + 0.2` is `0.3`; its own parser, no `eval`.
+- **Scientific**: full precedence, π e φ, `n!`, `abs`, percent, trigonometry with inverses and hyperbolic versions in
+  degrees, radians or gradians, `ln`, `log`, `log(x, n)`, any root, scientific and ENG notation.
+- **Beyond a pocket calculator**: `Ans` and variables (`x = 12`, then `2x + 5`), complex numbers (`(2+3i)(1-i)`),
+  `quad(a, b, c)` roots, `mean` `median` `stdev`, 2×2 and 3×3 matrices with `det`, `inv`, `transpose`.
+- **Programmer**: HEX, DEC, OCT and BIN side by side, QWORD to BYTE, signed or unsigned, `AND OR XOR NOT NAND NOR`,
+  shifts, `ROL` `ROR`, a clickable bit keyboard.
+- **Graphs**: several functions in colours, zoom and pan, coordinates under the cursor, zeros and intersections
+  found automatically, PNG and SVG export.
+- **Unit converter**: length, mass, temperature, time, speed, data (kB/MB/GB and KiB/MiB/GiB), area, volume, energy,
+  pressure, with exact factors, swap and copy.
+- **Everyday use**: clickable history (insert the expression or the result, pin, CSV/TXT export), memory MC MR M+ M−
+  MS with a list, full keyboard and `Ctrl+V`, live error highlighting, decimal comma or point.
+- **Accessible and offline**: results announced to screen readers, WCAG 2.2 AA in light and dark themes, an installable
+  PWA that works without a connection; nothing leaves your browser.
+- **Reusable engine**: [`@damreboot/calc-engine`](packages/engine/README.md), a typed ESM + CJS package.
 
-- **Exact decimal math**: 50 significant digits inside, so `0.1 + 0.2` is `0.3`; no `eval`, its own parser.
-- **Five modes**: basic, scientific (degrees, radians, gradians), programmer (8 to 64-bit, HEX/DEC/OCT/BIN, bitwise),
-  function graphs, unit converter.
-- **History and memory** (MC, MR, M+, M−), kept on your device.
-- **Keyboard first and accessible**: every key has a shortcut, results are announced to screen readers, WCAG 2.2 AA
-  in light and dark themes.
-- **Works offline** as an installable PWA; nothing leaves your browser.
-- **Reusable engine**: `@damreboot/calc-engine`, a typed ESM + CJS package.
+| Programmer                                                     | Graphs                                                    | Converter                                                    |
+| -------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
+| ![Programmer mode](docs/images/screenshot-programmer-dark.png) | ![Function graphs](docs/images/screenshot-graph-dark.png) | ![Unit converter](docs/images/screenshot-converter-dark.png) |
 
 ## Quick start
 
@@ -39,20 +53,21 @@ Requirements: Node 22 (`.nvmrc`), pnpm 11.18 (`packageManager`).
 The calculator started in 2025 as a three-file page (`Calculator`) and is being rebuilt as a DamReboot open-source
 product. The math lives in a framework-free engine package with its own tests, so the app and anyone else can use it.
 
-- **No server**: a static Svelte app on Firebase Hosting; history, memory and theme stay in your browser.
+- **No server**: a static Svelte app on Firebase Hosting; history, memory, variables and theme stay in your browser.
 - **One parser everywhere**: the calculator, the graphs and the engine package read expressions the same way.
 
 ## Tech stack
 
-|         |                                                                                  |
-| ------- | -------------------------------------------------------------------------------- |
-| Stack   | Svelte 5 (runes), Vite 8, TypeScript (strict), pnpm workspace                    |
-| Engine  | own Pratt parser, decimal.js, BigInt (programmer mode), tsup (ESM + CJS + d.ts)  |
-| UI      | plain CSS with custom properties, IBM Plex Sans and JetBrains Mono (self-hosted) |
-| Graphs  | uPlot                                                                            |
-| Units   | convert                                                                          |
-| Tests   | Vitest, Testing Library, Playwright, axe-core                                    |
-| Hosting | Firebase Hosting, GitHub Actions                                                 |
+|         |                                                                                                            |
+| ------- | ---------------------------------------------------------------------------------------------------------- |
+| Stack   | Svelte 5 (runes), Vite 8, TypeScript (strict), pnpm workspace                                              |
+| Engine  | own Pratt parser, decimal.js, BigInt (programmer mode), tsup (ESM + CJS + d.ts)                            |
+| UI      | plain CSS with custom properties, IBM Plex Sans and JetBrains Mono (self-hosted)                           |
+| Graphs  | own canvas renderer with SVG export ([ADR 0007](docs/adr/0007-own-canvas-renderer-for-graphs.md))          |
+| Units   | own exact unit table ([ADR 0008](docs/adr/0008-own-exact-unit-table.md))                                   |
+| Offline | own service worker generated at build ([ADR 0009](docs/adr/0009-own-service-worker-generated-at-build.md)) |
+| Tests   | Vitest, Testing Library, Playwright, axe-core                                                              |
+| Hosting | Firebase Hosting, GitHub Actions                                                                           |
 
 Code, commits and documentation are in English.
 
@@ -82,11 +97,12 @@ The app needs no environment variables. Only a deploy from a laptop reads `FIREB
 
 ```
 apps/web/                 the Svelte PWA
-  src/app/                router, theme
+  src/app/                router, theme, service worker updates
   src/components/         header, footer, theme switch, keypad parts
   src/features/           ★ one folder per mode (calculator, programmer, graph, converter, about)
   src/lib/                pure helpers, unit-tested
-  src/styles/             ★ tokens.css (both themes), base.css
+  src/styles/             ★ tokens.css (both themes), base.css, fonts.css
+  build/                  the Vite plugin that writes the service worker
 packages/engine/          ★ @damreboot/calc-engine: parser, evaluators, formatter
 tests/e2e/                Playwright + axe
 scripts/                  size budget, deploy, health check, release packaging
@@ -107,7 +123,7 @@ Branches, pull requests and commits follow `reops/standards/git.md`; CI, deploy,
 
 - No cookie banner and no `cookies.spec.ts`: nothing optional is stored; the e2e tests prove no request leaves the
   site instead.
-- The app is installable and works offline (service worker, from M6): a calculator must work without a connection.
+- The app is installable and works offline (service worker): a calculator must work without a connection.
 
 ## Documentation
 
