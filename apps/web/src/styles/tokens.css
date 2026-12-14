@@ -1,0 +1,57 @@
+/* Design tokens: the light theme is warm paper and ink, the dark theme graphite with the same signal orange.
+   Contrast pairs are checked by the axe tests in tests/e2e/a11y.spec.ts (WCAG 2.2 AA). See docs/frontend.md. */
+
+:root {
+  color-scheme: light;
+  --font-ui: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --paper: #f3f0e8;
+  --surface: #e9e4d8;
+  --surface-strong: #ddd6c6;
+  --ink: #1b1d21;
+  --ink-soft: #55565a;
+  --line: #cfc7b5;
+  --accent: #c2410c;
+  --accent-ink: #ffffff;
+  --accent-soft: #f6dccd;
+  --focus: #1d4ed8;
+  --danger: #b42318;
+
+  --display-bg: #1b1d21;
+  --display-ink: #f3f0e8;
+  --display-soft: #b9b5ab;
+
+  --key: #fbf9f4;
+  --key-edge: #cdc5b3;
+  --key-op: #e3ddcf;
+  --key-fn: #efebe1;
+
+  --page-width: 72rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121417;
+  --surface: #1c1f24;
+  --surface-strong: #262a31;
+  --ink: #ecebe6;
+  --ink-soft: #a3a5ab;
+  --line: #31353d;
+  --accent: #fb8a4c;
+  --accent-ink: #1b1d21;
+  --accent-soft: #3a2418;
+  --focus: #8ab4ff;
+  --danger: #ff8a80;
+
+  --display-bg: #0a0b0d;
+  --display-ink: #ffd9b8;
+  --display-soft: #9b8f84;
+
+  --key: #22262c;
+  --key-edge: #121417;
+  --key-op: #2c3139;
+  --key-fn: #1d2025;
+}
