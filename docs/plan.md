@@ -24,26 +24,56 @@ conversion, offline in your browser.`
 
 ## Scope of v1.0
 
-**Must-have**
+Everything below is in `v1.0.0`; each line names the milestone that builds it.
 
-1. Basic and scientific modes: brackets, precedence, `sin cos tan` and inverses, hyperbolic, `ln log √ ∛ x^y x! %`,
-   constants π, e; degrees, radians and gradians; `Ans`.
-2. History (click to reuse, clear) and memory (MC, MR, M+, M−), kept between visits on this device.
-3. Full keyboard control with visible shortcuts; the result in an `aria-live="polite"` region; WCAG 2.2 AA in light
-   and dark themes.
-4. Installable PWA that works offline.
+**Basic and scientific** (M1, M2)
+
+- Full precedence, nested brackets, constants π, e, φ; `n!`, `abs`, percent.
+- `sin cos tan`, their inverses and hyperbolic versions, in degrees, radians or gradians.
+- `ln`, `log` (base 10), `log(x, n)` (any base), any root `root(x, n)`; results in normal, scientific (`1.2e5`) or
+  engineering (`120e3`, exponent a multiple of 3) notation.
+- `Ans` and user variables: `x = 12`, then `2x + 5` gives 29; variables are listed and kept on this device.
+- Complex numbers `a+bi`: `i`, `(2+3i)(1-i)`, `sqrt(-4) = 2i` in complex mode, `abs`, `arg`, `conj`, `re`, `im`.
+- Quadratic solver `quad(a, b, c)`: both roots, real or complex.
+- Statistics on a list: `mean`, `median`, `stdev` (sample), `pstdev` (population), `var`, `sum`, `count`.
+- Matrices 2×2 and 3×3: `[[1,2],[3,4]]`, `+ − ×`, scalar product, `det`, `inv`, `transpose`.
+- Decimal separator of the locale: `,` in Polish, `.` in English, the numpad separator key types the right one.
+
+**Programmer** (M1, M3)
+
+- HEX, DEC, OCT and BIN of the value shown together; QWORD, DWORD, WORD, BYTE; signed or unsigned (two's
+  complement), all on `BigInt`.
+- `AND OR XOR NOT NAND NOR`, `<<`, `>>`, `ROL`, `ROR` (rotate within the word).
+- A clickable bit keyboard: one button per bit of the word, flipping it changes the value.
+
+**Graphs** (M4)
+
+- Several functions at once, each in its own colour; zoom (wheel, pinch, buttons) and pan (drag, arrow keys).
+- Coordinates under the cursor; zeros and intersections found automatically and listed.
+- Export of the graph as PNG and SVG.
+
+**Unit converter** (M5)
+
+- Length, mass, temperature, time, speed, data (B, KB, MB, GB and KiB, MiB, GiB), area, volume, energy, pressure.
+- Swap of the two units, copy of the result.
+
+**Everyday use** (M2, M6)
+
+- History: click to insert the expression or the result, pin entries, export as CSV or TXT, clear.
+- Memory MC, MR, M+, M−, MS with a list of stored values.
+- Full keyboard control with visible shortcuts, `Ctrl+V` pastes an expression.
+- Syntax errors highlighted live in the input, at the exact position.
+- The result in an `aria-live="polite"` region; WCAG 2.2 AA in light and dark themes.
+- Installable PWA that works offline.
 
 **Killer features**
 
 1. **Exact decimal math** with 50 significant digits inside and a clean 15-digit display.
-2. **Programmer mode**: 8/16/32/64-bit signed or unsigned words on `BigInt`, HEX/DEC/OCT/BIN side by side, bitwise
-   `AND OR XOR NOT NAND NOR << >>`, two's complement.
-3. **Function graphs**: several `f(x)` at once, pan and zoom, values at the cursor, same parser as the calculator.
-4. **Unit converter**: length, mass, volume, area, temperature, time, speed, data, pressure, energy.
-5. **`@damreboot/calc-engine`**: the parser and evaluator as a typed ESM + CJS package with no `eval`.
+2. **One app for all modes**: scientific with complex numbers, matrices and statistics, programmer, graphs, units.
+3. **`@damreboot/calc-engine`**: the parser and evaluator as a typed ESM + CJS package with no `eval`.
 
-**Not in v1.0**: symbolic algebra, equation solving, matrices, complex numbers, currency rates (they need a server),
-accounts and sync (ideas for `1.x`).
+**Not in v1.0**: symbolic algebra, general equation solving beyond quadratics, matrices larger than 3×3, currency
+rates (they need a server), accounts and sync (ideas for `1.x`).
 
 ## Architecture
 
@@ -63,19 +93,19 @@ built with tsup.
 
 ## Milestones
 
-Each milestone is one working branch and one pull request into `develop` (`standards/git.md`); a release PR to `main`
-and the tag `v0.<n>.0` follow on the owner's word.
+Each milestone is one working branch; several milestones may share one pull request into `develop` to save CI runs
+(`standards/git.md`). A release PR to `main` and a tag follow on the owner's word.
 
-| #   | Branch                 | Delivers                                                                                                                                                  | Done when                                                    |
-| --- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| M0  | `chore/bootstrap`      | pnpm workspace, ESLint, Prettier, husky, commitlint, Vitest, Playwright + axe, CI/deploy/weekly/release workflows, community files, docs, ADRs, app shell | `pnpm check` and `pnpm test:e2e` green; plan and ADRs merged |
-| M1  | `feat/engine`          | tokenizer, Pratt parser, decimal evaluator, functions and constants, angle modes, errors with positions, formatter, float compiler, tsup build            | > 200 unit tests; 0.1 + 0.2 = 0.3; ESM + CJS + d.ts build    |
-| M2  | `feat/calculator-ui`   | basic and scientific modes: display, keypad, keyboard map, history, memory, `aria-live` result, angle switch                                              | e2e types and clicks expressions; axe clean light and dark   |
-| M3  | `feat/programmer-mode` | BigInt evaluator, word sizes, signed/unsigned, four bases side by side, bitwise keys, bit toggles                                                         | engine tests for wrap-around and two's complement; e2e       |
-| M4  | `feat/function-graphs` | uPlot graphs of several functions, pan/zoom, cursor values, errors per function                                                                           | e2e draws `sin(x)` and reads a cursor value                  |
-| M5  | `feat/unit-converter`  | `convert`-based converter, categories, swap, precision                                                                                                    | unit tests of the unit table; e2e converts both ways         |
-| M6  | `feat/pwa-offline`     | `vite-plugin-pwa`, manifest, icons, offline cache, update prompt                                                                                          | e2e reloads offline and calculates                           |
-| M7  | `chore/launch`         | performance and a11y pass, README with hero GIF, social preview, docs, engine ready to publish, `v1.0.0`                                                  | `open-source.md` launch checklist complete                   |
+| #   | Branch                 | Delivers                                                                                                                                                                                                                                                                         | Done when                                                          |
+| --- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| M0  | `chore/bootstrap`      | pnpm workspace, ESLint, Prettier, husky, commitlint, Vitest, Playwright + axe, CI/deploy/weekly/release workflows, community files, docs, ADRs, app shell                                                                                                                        | `pnpm check` and `pnpm test:e2e` green; plan and ADRs merged       |
+| M1  | `feat/engine`          | tokenizer, Pratt parser, decimal evaluator, functions and constants, angle modes, errors with positions, formatter, float compiler, BigInt programmer evaluator, tsup build                                                                                                      | > 200 unit tests; 0.1 + 0.2 = 0.3; ESM + CJS + d.ts build          |
+| M2  | `feat/calculator`      | engine: assignments and variables, ENG notation, complex numbers, quadratic solver, statistics, 2×2/3×3 matrices; UI: basic and scientific keypads, display with live error highlight, keyboard map and paste, locale separator, history (insert, pin, export), memory with list | engine tests for each new feature; e2e types, clicks and pastes    |
+| M3  | `feat/programmer-mode` | engine `rol`/`ror`; UI: four bases side by side, word sizes, signed/unsigned, bitwise keys, clickable bit keyboard                                                                                                                                                               | engine tests for wrap-around, rotation, two's complement; e2e      |
+| M4  | `feat/function-graphs` | canvas graphs of several functions in colours, zoom and pan, cursor coordinates, zeros and intersections, PNG and SVG export                                                                                                                                                     | unit tests of root finding; e2e draws `sin(x)` and lists its zeros |
+| M5  | `feat/unit-converter`  | unit table for ten categories, swap, copy, locale separator                                                                                                                                                                                                                      | unit tests of the unit table; e2e converts both ways               |
+| M6  | `feat/pwa-offline`     | service worker, manifest, icons, offline cache, update prompt                                                                                                                                                                                                                    | e2e reloads offline and calculates                                 |
+| M7  | `chore/launch`         | performance and a11y pass, README, docs, engine ready to publish, `v1.0.0`                                                                                                                                                                                                       | `open-source.md` launch checklist complete                         |
 
 ## Risks
 
