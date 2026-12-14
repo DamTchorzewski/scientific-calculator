@@ -1,6 +1,6 @@
 # Convert units with the convert library
 
-Status: accepted
+Status: superseded by 0008
 Date: 2026-12-14
 
 ## Context
