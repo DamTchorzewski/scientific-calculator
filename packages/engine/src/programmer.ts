@@ -27,6 +27,8 @@ const WORD_OPERATORS: Record<string, string> = {
   mod: "%",
   shl: "<<",
   shr: ">>",
+  rol: "rol",
+  ror: "ror",
 };
 
 const DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz";
@@ -120,6 +122,8 @@ const BINARY_POWER: Record<string, number> = {
   nand: 30,
   "<<": 40,
   ">>": 40,
+  rol: 40,
+  ror: 40,
   "+": 50,
   "-": 50,
   "*": 60,
@@ -230,6 +234,15 @@ export function evaluateProgrammer(input: string, options: ProgrammerOptions = {
         if (op === "<<") return w(a << shift);
         // Arithmetic shift for signed words (the sign is kept), logical for unsigned ones.
         return w(signed ? a >> shift : BigInt.asUintN(wordSize, a) >> shift);
+      }
+      case "rol":
+      case "ror": {
+        // Rotation inside the word: bits that leave one end come back at the other.
+        const size = BigInt(wordSize);
+        const n = ((b % size) + size) % size;
+        const left = op === "rol" ? n : (size - n) % size;
+        const u = BigInt.asUintN(wordSize, a);
+        return w(BigInt.asUintN(wordSize, (u << left) | (u >> ((size - left) % size))));
       }
     }
     throw new CalcError("syntax", `Unknown operator “${op}”`, token.start, token.end);
