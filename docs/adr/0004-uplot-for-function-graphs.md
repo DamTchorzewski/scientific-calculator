@@ -1,6 +1,6 @@
 # Draw function graphs with uPlot fed by our own sampler
 
-Status: accepted
+Status: superseded by 0007
 Date: 2026-12-14
 
 ## Context

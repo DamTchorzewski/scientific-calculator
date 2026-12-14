@@ -5,14 +5,16 @@ the date and the reason. A changed decision gets a new row; the old one says it 
 
 ## Architecture decision records
 
-| #                                                         | Decision                                                              | Status   |
-| --------------------------------------------------------- | --------------------------------------------------------------------- | -------- |
-| [0001](adr/0001-static-svelte-pwa-in-a-pnpm-workspace.md) | Static Svelte 5 PWA in a pnpm workspace with a separate engine        | accepted |
-| [0002](adr/0002-own-pratt-parser-on-decimal-js.md)        | Own Pratt parser, evaluated with decimal.js                           | accepted |
-| [0003](adr/0003-bigint-words-for-programmer-mode.md)      | Programmer mode on BigInt words with explicit wrap-around             | accepted |
-| [0004](adr/0004-uplot-for-function-graphs.md)             | uPlot for function graphs, fed by our own sampler                     | accepted |
-| [0005](adr/0005-convert-library-for-units.md)             | The `convert` library for the unit converter                          | accepted |
-| [0006](adr/0006-publish-the-engine-as-an-npm-package.md)  | Publish the engine as `@damreboot/calc-engine` (tsup: ESM, CJS, d.ts) | accepted |
+| #                                                         | Decision                                                              | Status             |
+| --------------------------------------------------------- | --------------------------------------------------------------------- | ------------------ |
+| [0001](adr/0001-static-svelte-pwa-in-a-pnpm-workspace.md) | Static Svelte 5 PWA in a pnpm workspace with a separate engine        | accepted           |
+| [0002](adr/0002-own-pratt-parser-on-decimal-js.md)        | Own Pratt parser, evaluated with decimal.js                           | accepted           |
+| [0003](adr/0003-bigint-words-for-programmer-mode.md)      | Programmer mode on BigInt words with explicit wrap-around             | accepted           |
+| [0004](adr/0004-uplot-for-function-graphs.md)             | uPlot for function graphs, fed by our own sampler                     | superseded by 0007 |
+| [0005](adr/0005-convert-library-for-units.md)             | The `convert` library for the unit converter                          | superseded by 0008 |
+| [0006](adr/0006-publish-the-engine-as-an-npm-package.md)  | Publish the engine as `@damreboot/calc-engine` (tsup: ESM, CJS, d.ts) | accepted           |
+| [0007](adr/0007-own-canvas-renderer-for-graphs.md)        | Own canvas renderer for graphs, the same scene exported as SVG        | accepted           |
+| [0008](adr/0008-own-exact-unit-table.md)                  | Own exact unit table evaluated by the engine                          | accepted           |
 
 ## Other decisions
 

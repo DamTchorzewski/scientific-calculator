@@ -26,6 +26,10 @@ How the tests are organised and run. When they run is in [deployment.md](deploym
 | `theme.spec.ts`          | the theme switch applies, survives a reload, Auto follows the system                                                        |
 | `navigation.spec.ts`     | the mode switcher changes the page without a reload; back works                                                             |
 
-Mode-specific specs (`calculator.spec.ts`, `keyboard.spec.ts`, `programmer.spec.ts`, `graph.spec.ts`,
-`converter.spec.ts`, `offline.spec.ts`) arrive with their milestones. The first run needs a browser:
+| `calculator.spec.ts` | the basic and scientific screens: typing, clicking, pasting, errors, history, memory |
+| `programmer.spec.ts` | four bases at once, word size wrap-around, two's complement, rotation, the bit keyboard |
+| `graph.spec.ts` | zeros and intersections listed, cursor coordinates, PNG and SVG export |
+| `converter.spec.ts` | both directions with swap, temperature and binary data units, copying the result |
+
+`offline.spec.ts` arrives with the service worker (M6). The first run needs a browser:
 `pnpm exec playwright install chromium`.
