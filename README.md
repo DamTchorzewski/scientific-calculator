@@ -1,7 +1,8 @@
-# Scientific Calculator
+# Calqo
 
-**An open-source scientific calculator that runs in your browser, also offline: exact decimal results, a programmer
-mode, function graphs and a unit converter, with no ads and no tracking.**
+**An open-source scientific calculator that runs in your browser, also offline: exact decimal results, a math
+scratchpad with units and currencies, a programmer mode with an IEEE-754 inspector, function graphs and a unit
+converter, with no ads and no tracking.**
 
 [![CI](https://github.com/DamTchorzewski/scientific-calculator/actions/workflows/deploy.yml/badge.svg)](https://github.com/DamTchorzewski/scientific-calculator/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
@@ -19,11 +20,19 @@ mode, function graphs and a unit converter, with no ads and no tracking.**
 - **Scientific**: full precedence, π e φ, `n!`, `abs`, percent, trigonometry with inverses and hyperbolic versions in
   degrees, radians or gradians, `ln`, `log`, `log(x, n)`, any root, scientific and ENG notation.
 - **Beyond a pocket calculator**: `Ans` and variables (`x = 12`, then `2x + 5`), complex numbers (`(2+3i)(1-i)`),
-  `quad(a, b, c)` roots, `mean` `median` `stdev`, 2×2 and 3×3 matrices with `det`, `inv`, `transpose`.
+  `quad(a, b, c)` roots, `mean` `median` `stdev`, matrices up to 6×6 with `det`, `inv`, `transpose`.
+- **Math scratchpad**: one calculation a line with live results, variables (`netto = 12000 PLN`), units
+  (`5 km + 300 m`), currencies (`netto in EUR`), sentence percentages (`15% of 4500`, `20% off 80`), `total` and
+  `ans`, in a CodeMirror 6 editor.
+- **Symbolic tools**: `solve(x^2 - 5x + 6 = 0)`, derivatives with `diff(x^3)`, linear systems with `linsolve`.
+- **Offline currency rates**: a dated NBP mid-rate table ships with the app; one button fetches today's table from
+  api.nbp.pl, and nothing about you is sent.
+- **Workbench**: the scratchpad, the plotter and the IEEE-754 inspector side by side on a wide screen.
 - **Programmer**: HEX, DEC, OCT and BIN side by side, QWORD to BYTE, signed or unsigned, `AND OR XOR NOT NAND NOR`,
-  shifts, `ROL` `ROR`, a clickable bit keyboard.
-- **Graphs**: several functions in colours, zoom and pan, coordinates under the cursor, zeros and intersections
-  found automatically, PNG and SVG export.
+  shifts, `ROL` `ROR`, a clickable bit keyboard, and an IEEE-754 float32/float64 inspector with a clickable bit grid,
+  ±1 ulp steps and big- and little-endian bytes.
+- **Graphs**: several functions in colours, zoom and pan, coordinates under the cursor, a keyboard trace, zeros and
+  intersections found automatically, PNG and SVG export.
 - **Unit converter**: length, mass, temperature, time, speed, data (kB/MB/GB and KiB/MiB/GiB), area, volume, energy,
   pressure, with exact factors, swap and copy.
 - **Everyday use**: clickable history (insert the expression or the result, pin, CSV/TXT export), memory MC MR M+ M−
@@ -43,7 +52,7 @@ mode, function graphs and a unit converter, with no ads and no tracking.**
 
 ### Compared with other calculators
 
-|                  | Scientific Calculator                    | Windows Calculator                      | Google calculator        | Desmos                                 |
+|                  | Calqo                                    | Windows Calculator                      | Google calculator        | Desmos                                 |
 | ---------------- | ---------------------------------------- | --------------------------------------- | ------------------------ | -------------------------------------- |
 | Source code      | open, MIT                                | open, MIT (graphing engine proprietary) | not stated               | not stated                             |
 | Runs on          | any modern browser, installable as a PWA | Windows                                 | Google Search            | web, Android, iOS                      |
@@ -51,8 +60,8 @@ mode, function graphs and a unit converter, with no ads and no tracking.**
 | Precision        | 50 significant digits                    | "infinite" for basic arithmetic         | not stated               | not stated                             |
 | Programmer tools | HEX DEC OCT BIN, QWORD to BYTE, bit keys | Programmer mode                         | base conversion          | not stated                             |
 | Function graphs  | yes, with zeros and intersections        | Graphing mode                           | yes, with zoom and pan   | Graphing Calculator                    |
-| Unit converter   | 10 categories                            | yes, also currency                      | yes, also currency       | not stated                             |
-| Matrices         | 2×2 and 3×3                              | not stated                              | not stated               | Matrix Calculator                      |
+| Unit converter   | 10 categories, NBP currency rates        | yes, also currency                      | yes, also currency       | not stated                             |
+| Matrices         | up to 6×6                                | not stated                              | not stated               | Matrix Calculator                      |
 | Date calculation | no                                       | yes                                     | not stated               | not stated                             |
 | Data sent        | none                                     | usage data, to Microsoft                | Google logs search terms | usage data, may use analytics services |
 | Price            | free                                     | included with Windows                   | not stated               | free; paid Desmos Professional         |

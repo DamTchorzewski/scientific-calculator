@@ -65,7 +65,7 @@ disable `Weekly` in Actions until the demo exists if the issue it opens is noise
 - [ ] **Private vulnerability reporting** on (Settings → Code security) and **CodeQL default setup**.
 - [ ] Pull request creation: _All users_; fork workflows from first-time contributors need approval.
 - [ ] `gitleaks detect` over the history, then **Settings → General → Danger Zone → Change visibility → Public**.
-- [ ] Add Scientific Calculator to the `DamTchorzewski` profile README.
+- [ ] Add Calqo (scientific-calculator) to the `DamTchorzewski` profile README.
 
 ## npm (owner, at the launch)
 

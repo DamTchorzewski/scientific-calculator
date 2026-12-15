@@ -1,4 +1,4 @@
-# Scientific Calculator plan
+# Calqo plan
 
 Roadmap from the old three-file page to the public `v1.0.0`, written on 2026-12-14. Each architecture choice is an
 ADR in [adr/](adr/); what works today is in [status.md](status.md). Standards: `reops/standards/` (above all
@@ -6,7 +6,7 @@ ADR in [adr/](adr/); what works today is in [status.md](status.md). Standards: `
 
 ## Product
 
-**Scientific Calculator** is an open-source calculator that runs in the browser and offline: exact decimal results
+**Calqo** (repository `scientific-calculator`) is an open-source calculator that runs in the browser and offline: exact decimal results
 (0.1 + 0.2 = 0.3), a real expression parser instead of `eval`, a scientific, a programmer (64-bit) and a graphing mode,
 and a unit converter, all keyboard-driven and accessible. Its engine is published on its own as an npm package.
 
