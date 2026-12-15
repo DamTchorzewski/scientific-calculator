@@ -14,13 +14,28 @@ What works, what waits, what is missing, per milestone of [plan.md](plan.md). As
 | M7        | `feat/pwa-launch`      | done  | README with screenshots, social preview, engine README, keyboard help, labels, secret scan   |
 | M8        | `feat/workbench`       | done  | IEEE-754 inspector, scratchpad, solve/diff, NBP rates, trace, workbench, Calqo name and look |
 
+## Checks before the launch
+
+- **Secrets:** `gitleaks git --log-opts=--all` (gitleaks 8.30.1) found no leaks on 2026-12-15. Run it again right
+  before the switch to public.
+- **Lighthouse 12.8.2 on the local production build** (`vite preview`, not the live demo), 2026-12-15:
+
+  | Page          | Device  | Performance | Accessibility | Best Practices | SEO |
+  | ------------- | ------- | ----------- | ------------- | -------------- | --- |
+  | `/`           | mobile  | 98          | 100           | 100            | 100 |
+  | `/`           | desktop | 100         | 100           | 100            | 100 |
+  | `/scientific` | mobile  | 97          | 100           | 100            | 100 |
+  | `/scientific` | desktop | 100         | 100           | 100            | 100 |
+  | `/workbench`  | mobile  | 92          | 100           | 100            | 100 |
+  | `/workbench`  | desktop | 97          | 100           | 100            | 100 |
+
+  `/workbench` on a phone loads the scratchpad editor, the plotter and the inspector at once (about 100 kB gzip of
+  CodeMirror); it is a wide-screen page, and the single modes stay ≥ 95.
+
 ## Left before `v1.0.0`
 
-- A new hero GIF in the navy, cyan and amber look: `docs/images/hero.gif` still shows the old design; recording
-  needs ffmpeg, which this machine does not have.
 - Lighthouse on the live demo (Performance ≥ 95, the rest 100) once it is deployed.
-- `gitleaks detect` right before the switch to public: gitleaks did not run yet (not installed, Docker was not
-  running). A `git grep` for key patterns over all 42 commits and their messages was clean on 2026-12-15.
+- gitleaks once more right before the switch to public.
 - The release commit `chore(release): v1.0.0` (versions and `CHANGELOG.md`), the release PR and the tag: on the
   owner's word.
 
