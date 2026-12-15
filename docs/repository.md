@@ -33,7 +33,8 @@ gh repo edit DamTchorzewski/scientific-calculator --homepage https://scientific-
   - `Protect develop` on `develop`: the same pull request rule, merge method **rebase** only, the same two checks,
     branch up to date; bypass: Repository admin, always.
 - [ ] **3 Environment `production`** (Settings → Environments → New environment): Deployment branches → Selected →
-      `main`; secret `FIREBASE_SERVICE_ACCOUNT`, variable `FIREBASE_PROJECT` (see [deployment.md](deployment.md)).
+      `main`; variables `FIREBASE_PROJECT`, `GCP_SERVICE_ACCOUNT`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, no secrets (see
+      [deployment.md](deployment.md)).
 - [ ] **4 Actions** (Settings → Actions → General): workflow permissions _Read repository contents and packages_;
       fork pull request workflows: _Require approval for all outside collaborators_.
 - [ ] **5 Default branch** `main` (already).
@@ -49,14 +50,20 @@ gh label create breaking --repo DamTchorzewski/scientific-calculator --color B60
 
 ## Firebase and DNS (owner)
 
-1. Firebase console → **Add project** (Analytics off) → Build → Hosting → Get started.
-2. Hosting → **Add custom domain** `scientific-calculator.damreboot.pl`; add the records Firebase shows at the DNS host of
-   `damreboot.pl`.
-3. Google Cloud → IAM → Service accounts → new account with the **Firebase Hosting Admin** role → Keys → JSON.
-4. GitHub environment `production`: the JSON as `FIREBASE_SERVICE_ACCOUNT`, the project id as `FIREBASE_PROJECT`.
+Done already: the Firebase project with Hosting, the service account `github-deploy` with **Firebase Hosting Admin**,
+and the custom domain `scientific-calculator.damreboot.pl`, connected and serving with a valid certificate.
 
-Until this is done a release to `main` fails at the upload step and the weekly health check fails (both visibly);
-disable `Weekly` in Actions until the demo exists if the issue it opens is noise.
+The deploy is keyless (Workload Identity Federation): the organisation policy `iam.disableServiceAccountKeyCreation`
+blocks JSON keys, so there is no `FIREBASE_SERVICE_ACCOUNT`.
+
+1. Google Cloud Shell (console.cloud.google.com → `>_`): run `reops/.scratch/firebase-keyless-setup.sh` with this
+   repository's values: `PROJECT_ID` = the Firebase project id, `REPO="scientific-calculator"`, `EXTRA_ROLE=""`. It
+   creates the `github` pool and provider (only `DamTchorzewski/scientific-calculator` may use it), lets the
+   repository act as `github-deploy` and prints three values.
+2. GitHub → Settings → Environments → `production` → variables (not secrets): `FIREBASE_PROJECT`,
+   `GCP_SERVICE_ACCOUNT`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, as printed.
+
+Until this is done a release to `main` fails visibly at the authentication step, and nothing is uploaded.
 
 ## At the launch (`v1.0.0`, after the checklist in [status.md](status.md))
 
