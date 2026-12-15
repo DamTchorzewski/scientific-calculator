@@ -70,6 +70,14 @@ test.describe("basic calculator", () => {
     await expect(expression(page)).toHaveValue("(2 + 3) × 4");
     await page.keyboard.press("Enter");
     await expect(result(page)).toHaveText("20");
+    // Clean text goes through the browser's own paste (no paste blocking); an operator still continues from Ans.
+    await page.evaluate(() => navigator.clipboard.writeText("*2"));
+    await page.keyboard.press("ControlOrMeta+V");
+    await expect(expression(page)).toHaveValue("ans*2");
+    await expression(page).fill("");
+    await page.evaluate(() => navigator.clipboard.writeText("7-2"));
+    await page.keyboard.press("ControlOrMeta+V");
+    await expect(expression(page)).toHaveValue("7-2");
   });
 
   test("history inserts an expression or a result, pins and exports", async ({ page }) => {

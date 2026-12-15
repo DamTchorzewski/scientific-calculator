@@ -154,9 +154,13 @@
   }
 
   function onPaste(event: ClipboardEvent): void {
-    const text = cleanPaste(event.clipboardData?.getData("text") ?? "");
-    event.preventDefault();
+    const raw = event.clipboardData?.getData("text") ?? "";
+    const text = cleanPaste(raw);
     remember();
+    // The browser pastes clean text itself; text to clean, or to continue from the answer, is inserted by hand.
+    const fromAnswer = calc.expression === "" && calc.last !== null && continuesFromAnswer(text);
+    if (text === raw && !fromAnswer) return;
+    event.preventDefault();
     if (text) insert(text);
   }
 
