@@ -41,6 +41,8 @@ converter, with no ads and no tracking.**
   PWA that works without a connection; nothing leaves your browser.
 - **Reusable engine**: [`@damreboot/calc-engine`](packages/engine/README.md), a typed ESM + CJS package.
 
+![The workbench: the scratchpad, the plotter and the IEEE-754 inspector side by side](docs/images/screenshot-workbench-dark.png)
+
 | Programmer                                                     | Graphs                                                    | Converter                                                    |
 | -------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
 | ![Programmer mode](docs/images/screenshot-programmer-dark.png) | ![Function graphs](docs/images/screenshot-graph-dark.png) | ![Unit converter](docs/images/screenshot-converter-dark.png) |

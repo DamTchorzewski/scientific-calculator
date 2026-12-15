@@ -2,16 +2,17 @@
 
 What works, what waits, what is missing, per milestone of [plan.md](plan.md). As of 2026-12-15.
 
-| Milestone | Branch                 | State | Notes                                                                                       |
-| --------- | ---------------------- | ----- | ------------------------------------------------------------------------------------------- |
-| M0        | `chore/bootstrap`      | done  | tooling, CI, community files, docs and ADRs, app shell with five modes                      |
-| M1        | `feat/engine`          | done  | parser, decimal and BigInt evaluators, float compiler                                       |
-| M2        | `feat/calculator`      | done  | complex, matrices, statistics, variables; basic and scientific screens                      |
-| M3        | `feat/programmer-mode` | done  | four bases at once, QWORD to BYTE, signed/unsigned, ROL/ROR, bit keyboard                   |
-| M4        | `feat/function-graphs` | done  | canvas graphs, zoom/pan/pinch, cursor values, zeros and intersections, PNG/SVG              |
-| M5        | `feat/unit-converter`  | done  | ten categories with exact factors, swap, copy, expressions as input                         |
-| M6        | `feat/pwa-launch`      | done  | own service worker, manifest and icons, update banner, modes loaded on demand, font subsets |
-| M7        | `feat/pwa-launch`      | done  | README with screenshots, social preview, engine README, keyboard help, labels, secret scan  |
+| Milestone | Branch                 | State | Notes                                                                                        |
+| --------- | ---------------------- | ----- | -------------------------------------------------------------------------------------------- |
+| M0        | `chore/bootstrap`      | done  | tooling, CI, community files, docs and ADRs, app shell with five modes                       |
+| M1        | `feat/engine`          | done  | parser, decimal and BigInt evaluators, float compiler                                        |
+| M2        | `feat/calculator`      | done  | complex, matrices, statistics, variables; basic and scientific screens                       |
+| M3        | `feat/programmer-mode` | done  | four bases at once, QWORD to BYTE, signed/unsigned, ROL/ROR, bit keyboard                    |
+| M4        | `feat/function-graphs` | done  | canvas graphs, zoom/pan/pinch, cursor values, zeros and intersections, PNG/SVG               |
+| M5        | `feat/unit-converter`  | done  | ten categories with exact factors, swap, copy, expressions as input                          |
+| M6        | `feat/pwa-launch`      | done  | own service worker, manifest and icons, update banner, modes loaded on demand, font subsets  |
+| M7        | `feat/pwa-launch`      | done  | README with screenshots, social preview, engine README, keyboard help, labels, secret scan   |
+| M8        | `feat/workbench`       | done  | IEEE-754 inspector, scratchpad, solve/diff, NBP rates, trace, workbench, Calqo name and look |
 
 ## Left before `v1.0.0`
 

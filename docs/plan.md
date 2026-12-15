@@ -36,7 +36,7 @@ Everything below is in `v1.0.0`; each line names the milestone that builds it.
 - Complex numbers `a+bi`: `i`, `(2+3i)(1-i)`, `sqrt(-4) = 2i` in complex mode, `abs`, `arg`, `conj`, `re`, `im`.
 - Quadratic solver `quad(a, b, c)`: both roots, real or complex.
 - Statistics on a list: `mean`, `median`, `stdev` (sample), `pstdev` (population), `var`, `sum`, `count`.
-- Matrices 2×2 and 3×3: `[[1,2],[3,4]]`, `+ − ×`, scalar product, `det`, `inv`, `transpose`.
+- Matrices up to 6×6: `[[1,2],[3,4]]`, `+ − ×`, scalar product, powers, `det`, `inv`, `transpose`.
 - Decimal separator of the locale: `,` in Polish, `.` in English, the numpad separator key types the right one.
 
 **Programmer** (M1, M3)
@@ -45,11 +45,30 @@ Everything below is in `v1.0.0`; each line names the milestone that builds it.
   complement), all on `BigInt`.
 - `AND OR XOR NOT NAND NOR`, `<<`, `>>`, `ROL`, `ROR` (rotate within the word).
 - A clickable bit keyboard: one button per bit of the word, flipping it changes the value.
+- IEEE-754 inspector (M8): float64 or float32, a clickable sign/exponent/mantissa bit grid, ±1 ulp, the exact stored
+  decimal, the rounding error, big- and little-endian bytes.
+
+**Math scratchpad and symbolic tools** (M8)
+
+- One calculation a line with live results in a CodeMirror 6 editor: variables, comments, `total`, `ans`.
+- Units (`5 km + 300 m`, `2 GiB in MB`), currencies (`netto = 12000 PLN`, `netto in EUR`), sentence percentages
+  (`15% of 4500`, `20% off 80`, `100 + 23%`).
+- `solve(x^2 - 5x + 6 = 0)` (polynomials exactly, other equations numerically), `diff(x^3)`, `linsolve`.
+- Currency rates offline: a dated NBP table ships with the build (`scripts/update-rates.mjs`); one button fetches
+  today's table from api.nbp.pl, and nothing about the user is sent.
+
+**Workbench and look** (M8)
+
+- `/workbench`: the scratchpad, the plotter and the IEEE-754 inspector side by side on a wide screen, stacked on a
+  narrow one.
+- Near-black navy, cyan and amber accents, mono numerals; light theme with the same accents at AA contrast.
+- The app is called **Calqo** in the UI, the manifest, the README and the docs (`PRODUCT_NAME`); the repository,
+  package and URL names stay `scientific-calculator`.
 
 **Graphs** (M4)
 
 - Several functions at once, each in its own colour; zoom (wheel, pinch, buttons) and pan (drag, arrow keys).
-- Coordinates under the cursor; zeros and intersections found automatically and listed.
+- Coordinates under the cursor, a keyboard trace (M8); zeros and intersections found automatically and listed.
 - Export of the graph as PNG and SVG.
 
 **Unit converter** (M5)
@@ -72,8 +91,8 @@ Everything below is in `v1.0.0`; each line names the milestone that builds it.
 2. **One app for all modes**: scientific with complex numbers, matrices and statistics, programmer, graphs, units.
 3. **`@damreboot/calc-engine`**: the parser and evaluator as a typed ESM + CJS package with no `eval`.
 
-**Not in v1.0**: symbolic algebra, general equation solving beyond quadratics, matrices larger than 3×3, currency
-rates (they need a server), accounts and sync (ideas for `1.x`).
+**Not in v1.0**: full computer algebra (simplification, integrals), live streaming currency rates, accounts and sync
+(ideas for `1.x`).
 
 ## Architecture
 
@@ -96,16 +115,17 @@ built with tsup.
 Each milestone is one working branch; several milestones may share one pull request into `develop` to save CI runs
 (`standards/git.md`). A release PR to `main` and a tag follow on the owner's word.
 
-| #   | Branch                 | Delivers                                                                                                                                                                                                                                                                         | Done when                                                          |
-| --- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| M0  | `chore/bootstrap`      | pnpm workspace, ESLint, Prettier, husky, commitlint, Vitest, Playwright + axe, CI/deploy/weekly/release workflows, community files, docs, ADRs, app shell                                                                                                                        | `pnpm check` and `pnpm test:e2e` green; plan and ADRs merged       |
-| M1  | `feat/engine`          | tokenizer, Pratt parser, decimal evaluator, functions and constants, angle modes, errors with positions, formatter, float compiler, BigInt programmer evaluator, tsup build                                                                                                      | > 200 unit tests; 0.1 + 0.2 = 0.3; ESM + CJS + d.ts build          |
-| M2  | `feat/calculator`      | engine: assignments and variables, ENG notation, complex numbers, quadratic solver, statistics, 2×2/3×3 matrices; UI: basic and scientific keypads, display with live error highlight, keyboard map and paste, locale separator, history (insert, pin, export), memory with list | engine tests for each new feature; e2e types, clicks and pastes    |
-| M3  | `feat/programmer-mode` | engine `rol`/`ror`; UI: four bases side by side, word sizes, signed/unsigned, bitwise keys, clickable bit keyboard                                                                                                                                                               | engine tests for wrap-around, rotation, two's complement; e2e      |
-| M4  | `feat/function-graphs` | canvas graphs of several functions in colours, zoom and pan, cursor coordinates, zeros and intersections, PNG and SVG export                                                                                                                                                     | unit tests of root finding; e2e draws `sin(x)` and lists its zeros |
-| M5  | `feat/unit-converter`  | unit table for ten categories, swap, copy, locale separator                                                                                                                                                                                                                      | unit tests of the unit table; e2e converts both ways               |
-| M6  | `feat/pwa-offline`     | service worker, manifest, icons, offline cache, update prompt                                                                                                                                                                                                                    | e2e reloads offline and calculates                                 |
-| M7  | `chore/launch`         | performance and a11y pass, README, docs, engine ready to publish, `v1.0.0`                                                                                                                                                                                                       | `open-source.md` launch checklist complete                         |
+| #   | Branch                 | Delivers                                                                                                                                                                                                                                                                         | Done when                                                                                        |
+| --- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| M0  | `chore/bootstrap`      | pnpm workspace, ESLint, Prettier, husky, commitlint, Vitest, Playwright + axe, CI/deploy/weekly/release workflows, community files, docs, ADRs, app shell                                                                                                                        | `pnpm check` and `pnpm test:e2e` green; plan and ADRs merged                                     |
+| M1  | `feat/engine`          | tokenizer, Pratt parser, decimal evaluator, functions and constants, angle modes, errors with positions, formatter, float compiler, BigInt programmer evaluator, tsup build                                                                                                      | > 200 unit tests; 0.1 + 0.2 = 0.3; ESM + CJS + d.ts build                                        |
+| M2  | `feat/calculator`      | engine: assignments and variables, ENG notation, complex numbers, quadratic solver, statistics, 2×2/3×3 matrices; UI: basic and scientific keypads, display with live error highlight, keyboard map and paste, locale separator, history (insert, pin, export), memory with list | engine tests for each new feature; e2e types, clicks and pastes                                  |
+| M3  | `feat/programmer-mode` | engine `rol`/`ror`; UI: four bases side by side, word sizes, signed/unsigned, bitwise keys, clickable bit keyboard                                                                                                                                                               | engine tests for wrap-around, rotation, two's complement; e2e                                    |
+| M4  | `feat/function-graphs` | canvas graphs of several functions in colours, zoom and pan, cursor coordinates, zeros and intersections, PNG and SVG export                                                                                                                                                     | unit tests of root finding; e2e draws `sin(x)` and lists its zeros                               |
+| M5  | `feat/unit-converter`  | unit table for ten categories, swap, copy, locale separator                                                                                                                                                                                                                      | unit tests of the unit table; e2e converts both ways                                             |
+| M6  | `feat/pwa-offline`     | service worker, manifest, icons, offline cache, update prompt                                                                                                                                                                                                                    | e2e reloads offline and calculates                                                               |
+| M7  | `chore/launch`         | performance and a11y pass, README, docs, engine ready to publish, `v1.0.0`                                                                                                                                                                                                       | `open-source.md` launch checklist complete                                                       |
+| M8  | `feat/workbench`       | IEEE-754 inspector, solve/diff/linsolve, math scratchpad (CodeMirror 6) with units, currencies and percentages, offline NBP rates, graph trace, three-pane workbench, navy/cyan/amber look, the Calqo name                                                                       | unit tests for each engine and scratchpad feature; e2e and axe on `/workbench` and `/scratchpad` |
 
 ## Gaps against the standards (review of 2026-12-14)
 

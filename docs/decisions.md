@@ -33,3 +33,5 @@ the date and the reason. A changed decision gets a new row; the old one says it 
 | 2026-12-14 | Node 22 in `.nvmrc`, `engines >=22.12`                                                                    | Vite 8 needs Node 20.19+ or 22.12+                                                   |
 | 2026-12-14 | Vite does not inline assets (`assetsInlineLimit: 0`)                                                      | the CSP allows fonts from `'self'` only, not `data:` URLs                            |
 | 2026-12-14 | design: paper and ink light theme, graphite dark theme, one signal orange, IBM Plex Sans + JetBrains Mono | an instrument, not a toy; see [frontend.md](frontend.md)                             |
+| 2026-12-15 | design replaced: near-black navy, cyan and amber, mono numerals, a three-pane `/workbench`                | the owner's 2026 concept for the app; [frontend.md](frontend.md)                     |
+| 2026-12-15 | the app is called Calqo, from one constant (`PRODUCT_NAME`); repo, package and URL names stay             | the owner's naming; a rename later stays a one-line change plus the manifest         |
