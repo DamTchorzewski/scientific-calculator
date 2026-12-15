@@ -28,4 +28,27 @@ export {
   type Radix,
   type WordSize,
 } from "./programmer";
+export {
+  bitsToFloat,
+  FLOAT_LAYOUT,
+  floatBytes,
+  floatParts,
+  floatToBits,
+  inspectFloat,
+  roundingError,
+  type FloatClass,
+  type FloatFormat,
+  type FloatParts,
+} from "./ieee754";
+export {
+  derivative,
+  NUMERIC_RANGES,
+  print as printExpr,
+  simplify as simplifyExpr,
+  solveEquation,
+  toExpr,
+  type Expr,
+  type Solution,
+  type SolveOptions,
+} from "./symbolic";
 export { tokenize, type Token, type TokenType } from "./tokenizer";

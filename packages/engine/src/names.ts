@@ -49,10 +49,11 @@ export const FUNCTION_ARITY: Readonly<Record<string, readonly [number, number]>>
   det: [1, 1],
   inv: [1, 1],
   transpose: [1, 1],
+  linsolve: [2, 2],
 };
 
 /** Functions whose result is not one real number: `calculate` has them, `evaluate` and `compile` do not. */
-export const VALUE_FUNCTIONS = new Set(["quad", "det", "inv", "transpose"]);
+export const VALUE_FUNCTIONS = new Set(["quad", "det", "inv", "transpose", "linsolve"]);
 
 /** Other spellings of a function name. */
 export const FUNCTION_ALIASES: Readonly<Record<string, string>> = {
