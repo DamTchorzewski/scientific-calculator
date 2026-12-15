@@ -7,7 +7,8 @@
   import { readStored, writeStored } from "$lib/storage";
   import { createEditor, type ScratchpadEditor } from "./editor";
 
-  let { title }: { title: string } = $props();
+  /** `pane`: shown as one pane of the workbench, with an h2 and without the side tools. */
+  let { title, pane = false }: { title: string; pane?: boolean } = $props();
 
   const KEY = "calc.scratchpad";
   const stored = readStored<{ text?: string; angle?: AngleUnit }>(KEY, {});
@@ -111,9 +112,11 @@
   const codes = $derived(Object.keys(rates.rates).sort());
 </script>
 
-<section class="scratchpad" aria-labelledby="pad-title">
+<section class="scratchpad" class:pane aria-labelledby="pad-title">
   <div class="head">
-    <h1 id="pad-title" tabindex="-1">{title}</h1>
+    <svelte:element this={pane ? "h2" : "h1"} id="pad-title" class="title" tabindex="-1">
+      {title}
+    </svelte:element>
     <div class="actions">
       <fieldset class="segmented">
         <legend class="visually-hidden">Angle unit</legend>
@@ -128,7 +131,9 @@
       <button type="button" class="action" onclick={() => editor?.replace(SAMPLE_SHEET)}>
         Example
       </button>
-      <button type="button" class="action" onclick={exportText}>Export</button>
+      {#if !pane}
+        <button type="button" class="action" onclick={exportText}>Export</button>
+      {/if}
     </div>
   </div>
 
@@ -146,7 +151,7 @@
       <p class="visually-hidden" role="status" aria-live="polite" data-testid="pad-announcement">
         {announcement}
       </p>
-      <h2 class="visually-hidden">Results</h2>
+      <svelte:element this={pane ? "h3" : "h2"} class="visually-hidden">Results</svelte:element>
       <ol class="visually-hidden" data-testid="pad-results">
         {#each results as r, k (k)}
           {#if r.kind === "value" || r.kind === "error"}
@@ -158,48 +163,50 @@
       </ol>
     </div>
 
-    <aside class="side" aria-label="Scratchpad tools">
-      <section aria-labelledby="rates-title">
-        <h2 id="rates-title">Exchange rates</h2>
-        <p class="rates" data-testid="rates-date">
-          <strong>{rates.source}</strong> mid rates of
-          <time datetime={rates.date}>{dateLabel}</time>
-          <span class="soft">· table {rates.table}</span>
-        </p>
-        <button type="button" class="action" onclick={updateRates} disabled={updating}>
-          {updating ? "Updating…" : "Update rates"}
-        </button>
-        <p class="soft" role="status" data-testid="rates-status">{ratesStatus}</p>
-        <p class="soft">
-          Rates work offline. <em>Update</em> asks api.nbp.pl for today's table, only when you press it;
-          nothing about you is sent.
-        </p>
-        <details>
-          <summary>{codes.length} currencies</summary>
-          <p class="codes">{codes.join(" ")}</p>
-        </details>
-      </section>
+    {#if !pane}
+      <aside class="side" aria-label="Scratchpad tools">
+        <section aria-labelledby="rates-title">
+          <h2 id="rates-title">Exchange rates</h2>
+          <p class="rates" data-testid="rates-date">
+            <strong>{rates.source}</strong> mid rates of
+            <time datetime={rates.date}>{dateLabel}</time>
+            <span class="soft">· table {rates.table}</span>
+          </p>
+          <button type="button" class="action" onclick={updateRates} disabled={updating}>
+            {updating ? "Updating…" : "Update rates"}
+          </button>
+          <p class="soft" role="status" data-testid="rates-status">{ratesStatus}</p>
+          <p class="soft">
+            Rates work offline. <em>Update</em> asks api.nbp.pl for today's table, only when you press
+            it; nothing about you is sent.
+          </p>
+          <details>
+            <summary>{codes.length} currencies</summary>
+            <p class="codes">{codes.join(" ")}</p>
+          </details>
+        </section>
 
-      <section aria-labelledby="syntax-title" id="scratchpad-help">
-        <h2 id="syntax-title">How lines read</h2>
-        <dl class="syntax">
-          <dt><code>netto = 12000 PLN</code></dt>
-          <dd>a variable with a currency or unit</dd>
-          <dt><code>netto in EUR</code></dt>
-          <dd>convert with <code>in</code>, <code>to</code> or <code>as</code></dd>
-          <dt><code>15% of 4500</code></dt>
-          <dd>also <code>20% off 80</code>, <code>8% on 100</code>, <code>100 + 23%</code></dd>
-          <dt><code>5 km + 300 m</code></dt>
-          <dd>units of one kind add up</dd>
-          <dt><code>total</code>, <code>ans</code></dt>
-          <dd>the lines above since a blank line; the line before</dd>
-          <dt><code>solve(x^2 = 2x + 3)</code></dt>
-          <dd>roots; <code>diff(x^3)</code> a derivative</dd>
-          <dt><code>// note</code>, <code># note</code></dt>
-          <dd>comments</dd>
-        </dl>
-      </section>
-    </aside>
+        <section aria-labelledby="syntax-title" id="scratchpad-help">
+          <h2 id="syntax-title">How lines read</h2>
+          <dl class="syntax">
+            <dt><code>netto = 12000 PLN</code></dt>
+            <dd>a variable with a currency or unit</dd>
+            <dt><code>netto in EUR</code></dt>
+            <dd>convert with <code>in</code>, <code>to</code> or <code>as</code></dd>
+            <dt><code>15% of 4500</code></dt>
+            <dd>also <code>20% off 80</code>, <code>8% on 100</code>, <code>100 + 23%</code></dd>
+            <dt><code>5 km + 300 m</code></dt>
+            <dd>units of one kind add up</dd>
+            <dt><code>total</code>, <code>ans</code></dt>
+            <dd>the lines above since a blank line; the line before</dd>
+            <dt><code>solve(x^2 = 2x + 3)</code></dt>
+            <dd>roots; <code>diff(x^3)</code> a derivative</dd>
+            <dt><code>// note</code>, <code># note</code></dt>
+            <dd>comments</dd>
+          </dl>
+        </section>
+      </aside>
+    {/if}
   </div>
 </section>
 
@@ -215,9 +222,19 @@
     justify-content: space-between;
     gap: 0.75rem;
   }
-  h1 {
+  .title {
     margin: 0;
     font-size: 1.25rem;
+  }
+  .pane .title {
+    font-size: 1rem;
+  }
+  .pane .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane .editor,
+  .pane .editor :global(.cm-editor) {
+    min-height: 30rem;
   }
   h2 {
     margin: 0 0 0.5rem;

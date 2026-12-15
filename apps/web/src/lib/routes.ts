@@ -1,5 +1,5 @@
-/** The product's name, in one place: a final name is a one-line change (docs/decisions.md, 2026-12-15). */
-export const PRODUCT_NAME = "Scientific Calculator";
+/** The app's name, in one place: the header, the titles and index.html read it; a test keeps the manifest in step. */
+export const PRODUCT_NAME = "Calqo";
 
 /** Every page of the app: the calculator modes first, then the information pages. */
 export interface Route {
@@ -15,6 +15,7 @@ export interface Route {
 export const ROUTES: readonly Route[] = [
   { path: "/", label: "Basic", title: "Basic calculator", mode: true },
   { path: "/scientific", label: "Scientific", title: "Scientific calculator", mode: true },
+  { path: "/workbench", label: "Workbench", title: "Workbench", mode: true },
   { path: "/scratchpad", label: "Scratchpad", title: "Math scratchpad", mode: true },
   { path: "/programmer", label: "Programmer", title: "Programmer calculator", mode: true },
   { path: "/graph", label: "Graph", title: "Function graphs", mode: true },

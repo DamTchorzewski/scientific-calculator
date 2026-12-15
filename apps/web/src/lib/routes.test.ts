@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { documentTitle, NOT_FOUND, resolveRoute, ROUTES } from "./routes";
+import manifestText from "../../public/manifest.webmanifest?raw";
+import { documentTitle, NOT_FOUND, PRODUCT_NAME, resolveRoute, ROUTES } from "./routes";
 
 describe("routes", () => {
   it("resolves every route by its path", () => {
@@ -15,6 +16,12 @@ describe("routes", () => {
   });
 
   it("builds the document title", () => {
-    expect(documentTitle(resolveRoute("/"))).toBe("Basic calculator · Scientific Calculator");
+    expect(documentTitle(resolveRoute("/"))).toBe("Basic calculator · Calqo");
+  });
+
+  it("keeps the PWA manifest's name in step with PRODUCT_NAME", () => {
+    const manifest = JSON.parse(manifestText) as { name: string; short_name: string };
+    expect(manifest.name).toBe(PRODUCT_NAME);
+    expect(manifest.short_name).toBe(PRODUCT_NAME);
   });
 });

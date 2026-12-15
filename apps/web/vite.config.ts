@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { serviceWorker } from "./build/service-worker";
+import { PRODUCT_NAME } from "./src/lib/routes";
 
 interface FirebaseHeaders {
   hosting: { headers: { source: string; headers: { key: string; value: string }[] }[] };
@@ -28,8 +29,16 @@ const rootPackage = JSON.parse(
   readFileSync(fileURLToPath(new URL("../../package.json", import.meta.url)), "utf8"),
 ) as { version: string };
 
+/** Puts the product name (src/lib/routes.ts, the one place) into index.html. */
+function productName(): Plugin {
+  return {
+    name: "product-name",
+    transformIndexHtml: (html) => html.replaceAll("%PRODUCT_NAME%", PRODUCT_NAME),
+  };
+}
+
 export default defineConfig({
-  plugins: [svelte(), serviceWorker()],
+  plugins: [svelte(), serviceWorker(), productName()],
   define: {
     __APP_VERSION__: JSON.stringify(rootPackage.version),
   },

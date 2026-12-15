@@ -18,7 +18,8 @@
   import { findIntersections, findZeros, tidy, type Fn } from "$lib/roots";
   import { readStored, writeStored } from "$lib/storage";
 
-  let { title }: { title: string } = $props();
+  /** `pane`: shown as one pane of the workbench, with an h2 and the function list above the plot. */
+  let { title, pane = false }: { title: string; pane?: boolean } = $props();
 
   // Cyan and amber first (the design's two accents), then four more that keep 3:1 against the plot background.
   const LIGHT = ["#0e7490", "#a14a06", "#047857", "#7c3aed", "#be185d", "#1d4ed8"];
@@ -119,7 +120,7 @@
   }
 
   let width = $state(0);
-  const height = $derived(Math.round(Math.min(520, Math.max(260, width * 0.62))));
+  const height = $derived(Math.round(Math.min(520, Math.max(260, width * (pane ? 0.85 : 0.62)))));
   let canvas: HTMLCanvasElement | undefined = $state();
   let cursor: { x: number; y: number } | null = $state(null);
 
@@ -288,8 +289,10 @@
   );
 </script>
 
-<section class="graph" aria-labelledby="graph-title">
-  <h1 id="graph-title" tabindex="-1">{title}</h1>
+<section class="graph" class:pane aria-labelledby="graph-title">
+  <svelte:element this={pane ? "h2" : "h1"} id="graph-title" class="title" tabindex="-1">
+    {title}
+  </svelte:element>
 
   <div class="layout">
     <div class="functions">
@@ -342,7 +345,7 @@
         Add function
       </button>
 
-      <h2>Zeros and intersections</h2>
+      <svelte:element this={pane ? "h3" : "h2"} class="sub">Zeros and intersections</svelte:element>
       {#if points.length === 0}
         <p class="soft">None in the visible window.</p>
       {:else}
@@ -440,13 +443,20 @@
     display: grid;
     gap: 1rem;
   }
-  h1 {
+  .title {
     margin: 0;
     font-size: 1.25rem;
   }
-  h2 {
+  .pane .title {
+    font-size: 1rem;
+  }
+  .sub {
     margin: 1.25rem 0 0.5rem;
     font-size: 1rem;
+  }
+  .pane .sub {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
   }
   .layout {
     display: grid;
@@ -456,6 +466,9 @@
   @media (min-width: 60rem) {
     .layout {
       grid-template-columns: 22rem minmax(0, 1fr);
+    }
+    .pane .layout {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .functions ol {
