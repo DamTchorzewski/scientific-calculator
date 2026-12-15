@@ -1,7 +1,7 @@
 {
-  "name": "Scientific Calculator",
-  "short_name": "Calculator",
-  "description": "Exact decimal math, programmer mode, function graphs and unit conversion. Works offline.",
+  "name": "Calqo",
+  "short_name": "Calqo",
+  "description": "Exact decimal math, a math scratchpad, programmer mode, function graphs and unit conversion. Works offline.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -21,6 +21,7 @@
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
   "shortcuts": [
+    { "name": "Workbench", "url": "/workbench" },
     { "name": "Scientific", "url": "/scientific" },
     { "name": "Programmer", "url": "/programmer" },
     { "name": "Graph", "url": "/graph" },

@@ -1,12 +1,13 @@
 <script lang="ts">
+  import { PRODUCT_NAME } from "$lib/routes";
+
   const version = __APP_VERSION__;
 </script>
 
 <section class="page prose">
   <h1 tabindex="-1">About and privacy</h1>
   <p class="lead">
-    Scientific Calculator is an open-source calculator that works in your browser, also without a
-    connection.
+    {PRODUCT_NAME} is an open-source calculator that works in your browser, also without a connection.
   </p>
   <h2>Exact decimal math</h2>
   <p>

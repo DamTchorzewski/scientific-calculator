@@ -263,6 +263,7 @@
 
 <style>
   .inspector {
+    container-type: inline-size;
     display: grid;
     gap: 0.75rem;
     align-content: start;
@@ -390,7 +391,8 @@
     grid-template-columns: repeat(8, minmax(1.5rem, 1fr));
     gap: 4px;
   }
-  @media (min-width: 40rem) {
+  /* Sixteen bits a row once the inspector itself is wide enough: it is also a narrow workbench pane. */
+  @container (min-width: 30rem) {
     .grid.wide,
     .grid {
       grid-template-columns: repeat(16, minmax(1.5rem, 1fr));

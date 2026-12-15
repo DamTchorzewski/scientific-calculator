@@ -33,6 +33,11 @@ main {
   padding: 0.5rem var(--gutter) 2rem;
 }
 
+/* The workbench's three panes want more room than one mode. */
+main:has(.workbench) {
+  max-width: 120rem;
+}
+
 main:focus,
 h1:focus {
   outline: none;

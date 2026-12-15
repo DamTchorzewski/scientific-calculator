@@ -5,15 +5,13 @@
   import ThemeSwitch from "./ThemeSwitch.svelte";
 
   const modes = ROUTES.filter((r) => r.mode);
-  // The last word is shown softer: "Scientific Calculator" → "Scientific" + " Calculator".
-  const nameHead = PRODUCT_NAME.split(" ").slice(0, -1).join(" ") || PRODUCT_NAME;
-  const nameTail = PRODUCT_NAME.includes(" ") ? ` ${PRODUCT_NAME.split(" ").at(-1) ?? ""}` : "";
 </script>
 
 <header class="app-header">
   <a class="brand" href="/" onclick={navigate}>
     <BrandMark />
-    <span>{nameHead}<span class="brand-soft">{nameTail}</span></span>
+    <span>{PRODUCT_NAME}</span>
+    <span class="brand-soft" aria-hidden="true">v{__APP_VERSION__}</span>
   </a>
   <nav aria-label="Modes">
     <ul>
@@ -55,7 +53,12 @@
     text-decoration: none;
   }
   .brand-soft {
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
     color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 450;
   }
   @media (max-width: 30rem) {
