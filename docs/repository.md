@@ -7,9 +7,8 @@ the description and topics below have been set (last on 2026-12-15); nothing els
 
 ## About
 
-- **Description:** `Calqo: open-source scientific, programmer and graphing calculator PWA with a math scratchpad,
-IEEE-754 inspector, exact decimal math and unit and currency conversion, offline in your browser.` (set on 2026-12-15)
-- **Website:** `https://scientific-calculator.damreboot.pl` (after the Firebase step below)
+- **Description:** `Offline scientific, programmer and graphing calculator PWA with exact decimal math and unit conversion. Svelte 5.` (set on 2026-12-15)
+- **Website:** `https://scientific-calculator.damreboot.pl`
 - **Topics (18):** `calculator`, `scientific-calculator`, `programmer-calculator`, `graphing-calculator`,
   `unit-converter`, `math`, `ieee-754`, `pwa`, `offline-first`, `local-first`, `svelte`, `svelte5`, `typescript`,
   `decimal`, `bigint`, `expression-parser`, `codemirror`, `open-source` (set on 2026-12-15)
