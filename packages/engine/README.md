@@ -1,6 +1,6 @@
 # @damreboot/calc-engine
 
-The expression parser and evaluator of [Scientific Calculator](https://github.com/DamTchorzewski/scientific-calculator):
+The expression parser and evaluator of [Calqo](https://github.com/DamTchorzewski/scientific-calculator):
 exact decimal math (decimal.js, 50 significant digits), complex numbers, lists and matrices, statistics, a 64-bit
 programmer mode on `BigInt`, and a fast float compiler for graphs. No `eval`, no DOM, typed ESM + CJS.
 

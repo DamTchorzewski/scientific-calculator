@@ -1,6 +1,6 @@
 # Architecture
 
-How Scientific Calculator is built and why. The reasons for each choice are in [adr/](adr/); the roadmap is in
+How Calqo is built and why. The reasons for each choice are in [adr/](adr/); the roadmap is in
 [plan.md](plan.md), what works today in [status.md](status.md).
 
 ## The shape
