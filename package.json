@@ -1,6 +1,6 @@
 {
   "name": "scientific-calculator",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Open-source scientific calculator PWA: exact decimal math, programmer mode, function graphs and unit conversion, offline in your browser.",
   "author": "DamReboot IT Damian Chabracki",
   "license": "MIT",
