@@ -1,18 +1,27 @@
-# Calqo
+<p align="center">
+  <img src="docs/images/logo.svg" alt="" width="56" height="56">
+</p>
 
-**An open-source scientific calculator that runs in your browser, also offline: exact decimal results, a math
-scratchpad with units and currencies, a programmer mode with an IEEE-754 inspector, function graphs and a unit
-converter, with no ads and no tracking.**
+<h1 align="center">Calqo</h1>
 
-[![CI](https://github.com/DamTchorzewski/scientific-calculator/actions/workflows/deploy.yml/badge.svg)](https://github.com/DamTchorzewski/scientific-calculator/actions/workflows/deploy.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE)
-[![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00?style=flat&logo=svelte&logoColor=white)](https://svelte.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+<p align="center"><b>A scientific calculator for the browser that also works offline.</b><br>
+Exact decimal results, a math scratchpad with units and currencies, a programmer mode with an IEEE-754 inspector, function graphs and a unit converter. No ads, no tracking.</p>
+
+<p align="center">
+  <a href="https://github.com/DamTchorzewski/scientific-calculator/actions/workflows/deploy.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/DamTchorzewski/scientific-calculator/deploy.yml?branch=main&style=flat&label=CI"></a>
+  <a href="https://github.com/DamTchorzewski/scientific-calculator/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/DamTchorzewski/scientific-calculator?style=flat&color=0891b2&include_prereleases"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0891b2?style=flat"></a>
+  <a href="https://svelte.dev"><img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5-0891b2?style=flat"></a>
+  <a href="https://www.typescriptlang.org"><img alt="TypeScript strict" src="https://img.shields.io/badge/TypeScript-strict-0891b2?style=flat"></a>
+  <img alt="PWA offline" src="https://img.shields.io/badge/PWA-offline-0891b2?style=flat">
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.gif" alt="The workbench: a scratchpad sheet with PLN and EUR, a percentage and solve, then a second graph, then bits flipped in the IEEE-754 inspector" width="860">
+</p>
 
 > **Status:** feature-complete for `v1.0.0` and private until the launch ([docs/status.md](docs/status.md)). The live
 > demo link arrives with the launch.
-
-<img src="docs/images/hero.gif" alt="The workbench: a scratchpad sheet with PLN and EUR, a percentage and solve, then a second graph, then bits flipped in the IEEE-754 inspector" width="960" />
 
 ## Features
 
