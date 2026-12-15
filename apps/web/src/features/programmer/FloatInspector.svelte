@@ -158,22 +158,20 @@
     <button
       type="button"
       class="small"
-      aria-label="Next value down"
       onclick={() => {
         step(-1);
       }}
     >
-      −1 ulp
+      −1 ulp<span class="visually-hidden">, next value down</span>
     </button>
     <button
       type="button"
       class="small"
-      aria-label="Next value up"
       onclick={() => {
         step(1);
       }}
     >
-      +1 ulp
+      +1 ulp<span class="visually-hidden">, next value up</span>
     </button>
   </div>
   {#if error}
