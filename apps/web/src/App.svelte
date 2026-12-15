@@ -19,6 +19,7 @@
 
   // The calculator is the first screen; the other modes load when opened (performance.md).
   const loaders = {
+    "/scratchpad": () => import("./features/scratchpad/ScratchpadPage.svelte"),
     "/programmer": () => import("./features/programmer/ProgrammerPage.svelte"),
     "/graph": () => import("./features/graph/GraphPage.svelte"),
     "/converter": () => import("./features/converter/ConverterPage.svelte"),

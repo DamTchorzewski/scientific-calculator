@@ -1,3 +1,6 @@
+/** The product's name, in one place: a final name is a one-line change (docs/decisions.md, 2026-12-15). */
+export const PRODUCT_NAME = "Scientific Calculator";
+
 /** Every page of the app: the calculator modes first, then the information pages. */
 export interface Route {
   path: string;
@@ -12,6 +15,7 @@ export interface Route {
 export const ROUTES: readonly Route[] = [
   { path: "/", label: "Basic", title: "Basic calculator", mode: true },
   { path: "/scientific", label: "Scientific", title: "Scientific calculator", mode: true },
+  { path: "/scratchpad", label: "Scratchpad", title: "Math scratchpad", mode: true },
   { path: "/programmer", label: "Programmer", title: "Programmer calculator", mode: true },
   { path: "/graph", label: "Graph", title: "Function graphs", mode: true },
   { path: "/converter", label: "Converter", title: "Unit converter", mode: true },
@@ -28,5 +32,5 @@ export function resolveRoute(pathname: string): Route {
 
 /** The document title of a route. */
 export function documentTitle(route: Route): string {
-  return `${route.title} · Scientific Calculator`;
+  return `${route.title} · ${PRODUCT_NAME}`;
 }

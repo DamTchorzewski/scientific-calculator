@@ -31,6 +31,24 @@ test.describe("function graphs", () => {
     await expect(page.getByTestId("cursor")).toContainText("x = ");
   });
 
+  test("traces a function with the keyboard", async ({ page, isMobile }) => {
+    test.skip(isMobile, "keyboard flow");
+    await page.goto("/graph");
+    await page.getByRole("textbox", { name: "f1(x) =" }).fill("x^2");
+    await page.getByRole("button", { name: "Remove f2" }).click();
+    await page.getByRole("button", { name: "Trace" }).click();
+    await expect(page.getByRole("button", { name: "Trace" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    const trace = page.getByTestId("trace");
+    await expect(trace).toContainText("f1(0) = 0");
+    await page.locator("canvas").press("Shift+ArrowRight");
+    await expect(trace).toContainText("f1(1) = 1");
+    await page.locator("canvas").press("Shift+ArrowRight");
+    await expect(trace).toContainText("f1(2) = 4");
+  });
+
   test("exports PNG and SVG", async ({ page }) => {
     await page.goto("/graph");
     const [png] = await Promise.all([

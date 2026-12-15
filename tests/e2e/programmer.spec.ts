@@ -42,3 +42,31 @@ test.describe("programmer mode", () => {
     );
   });
 });
+
+test.describe("IEEE-754 inspector", () => {
+  test("shows the bits, the exact value and both byte orders", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/programmer");
+    const input = page.getByRole("textbox", { name: "Decimal value" });
+    await input.fill("100");
+    await expect(page.getByTestId("float-hex")).toHaveText("0x4059000000000000");
+    await expect(page.getByTestId("float-big")).toHaveText("40 59 00 00 00 00 00 00");
+    await expect(page.getByTestId("float-little")).toHaveText("00 00 00 00 00 00 59 40");
+    await input.fill("0.1");
+    await expect(page.getByTestId("float-exact")).toHaveText(
+      "0.1000000000000000055511151231257827021181583404541015625",
+    );
+    await page.getByRole("radio", { name: "float32 · single" }).check({ force: true });
+    await expect(page.getByTestId("float-hex")).toHaveText("0x3DCCCCCD");
+    errors.check();
+  });
+
+  test("flips a bit with a click and the sign changes", async ({ page }) => {
+    await page.goto("/programmer");
+    await page.getByRole("textbox", { name: "Decimal value" }).fill("2");
+    await page.getByRole("button", { name: /bit 63, sign/ }).click();
+    await expect(page.getByTestId("float-value")).toHaveText("-2");
+    await page.getByRole("button", { name: /next value up/ }).click();
+    await expect(page.getByTestId("float-value")).toHaveText("-1.9999999999999998");
+  });
+});

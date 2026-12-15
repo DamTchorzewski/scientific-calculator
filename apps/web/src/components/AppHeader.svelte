@@ -1,16 +1,19 @@
 <script lang="ts">
   import { navigate, router } from "../app/router.svelte";
-  import { ROUTES } from "$lib/routes";
+  import { PRODUCT_NAME, ROUTES } from "$lib/routes";
   import BrandMark from "./BrandMark.svelte";
   import ThemeSwitch from "./ThemeSwitch.svelte";
 
   const modes = ROUTES.filter((r) => r.mode);
+  // The last word is shown softer: "Scientific Calculator" → "Scientific" + " Calculator".
+  const nameHead = PRODUCT_NAME.split(" ").slice(0, -1).join(" ") || PRODUCT_NAME;
+  const nameTail = PRODUCT_NAME.includes(" ") ? ` ${PRODUCT_NAME.split(" ").at(-1) ?? ""}` : "";
 </script>
 
 <header class="app-header">
   <a class="brand" href="/" onclick={navigate}>
     <BrandMark />
-    <span>Scientific<span class="brand-soft"> Calculator</span></span>
+    <span>{nameHead}<span class="brand-soft">{nameTail}</span></span>
   </a>
   <nav aria-label="Modes">
     <ul>
@@ -38,8 +41,9 @@
     gap: 0.75rem 1.5rem;
     width: 100%;
     max-width: var(--page-width);
-    margin: 0 auto;
-    padding: 1rem var(--gutter);
+    margin: 0 auto 0.75rem;
+    padding: 0.85rem var(--gutter);
+    border-bottom: 1px solid var(--line);
   }
   .brand {
     display: inline-flex;
@@ -67,16 +71,19 @@
     overflow-x: auto;
   }
   ul {
-    display: flex;
-    gap: 0.25rem;
+    display: inline-flex;
+    gap: 2px;
     margin: 0;
-    padding: 0;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
     list-style: none;
   }
   nav a {
     display: block;
-    padding: 0.45rem 0.8rem;
-    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 7px;
     color: var(--ink-soft);
     font-size: 0.9375rem;
     text-decoration: none;
@@ -88,7 +95,7 @@
   }
   nav a[aria-current="page"] {
     color: var(--ink);
-    background: var(--surface);
+    background: var(--surface-strong);
     box-shadow: inset 0 -2px 0 var(--accent);
   }
   .app-header :global(.theme-switch) {
