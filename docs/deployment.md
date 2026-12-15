@@ -22,13 +22,20 @@ e2e tests run under the production CSP.
 
 ## Variables and secrets
 
-| Name                       | Where                         | Kind     | Value                                                         |
-| -------------------------- | ----------------------------- | -------- | ------------------------------------------------------------- |
-| `FIREBASE_SERVICE_ACCOUNT` | environment `production`      | secret   | JSON key of a service account with **Firebase Hosting Admin** |
-| `FIREBASE_PROJECT`         | environment `production`      | variable | Firebase project ID                                           |
-| `SITE_URL`                 | repository variable, optional | variable | defaults to `https://scientific-calculator.damreboot.pl`      |
+| Name                             | Where                         | Kind     | Value                                                                                       |
+| -------------------------------- | ----------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `FIREBASE_PROJECT`               | environment `production`      | variable | Firebase project ID                                                                         |
+| `GCP_SERVICE_ACCOUNT`            | environment `production`      | variable | `github-deploy@<project>.iam.gserviceaccount.com`, role **Firebase Hosting Admin**          |
+| `GCP_WORKLOAD_IDENTITY_PROVIDER` | environment `production`      | variable | `projects/<number>/locations/global/workloadIdentityPools/github/providers/github-provider` |
+| `SITE_URL`                       | repository variable, optional | variable | defaults to `https://scientific-calculator.damreboot.pl`                                    |
 
-Locally, `FIREBASE_PROJECT` may be in `.env.local` (see `.env.example`); log in once with `npx firebase-tools login`.
+The deploy is keyless (Workload Identity Federation): the owner's Google organisation blocks service account JSON
+keys, and none is needed. In `deploy.yml` the deploy job has `id-token: write`; `google-github-actions/auth` trades the
+GitHub OIDC token for short-lived credentials of `GCP_SERVICE_ACCOUNT` and sets `GOOGLE_APPLICATION_CREDENTIALS`,
+which firebase-tools reads. The provider accepts this repository only. None of the values is a secret.
+
+Locally, `FIREBASE_PROJECT` may be in `.env.local` (see `.env.example`); log in once with `npx firebase-tools login`,
+or use Application Default Credentials (`gcloud auth application-default login`).
 
 ## Commands
 
