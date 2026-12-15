@@ -3,21 +3,21 @@
 What is set by hand on GitHub for `DamTchorzewski/scientific-calculator` (settings cannot live in the files), as an owner
 checklist. The rules behind each item: `reops/standards/github-settings.md` and `reops/standards/open-source.md`.
 Renamed from `Calculator` on 2026-12-14 (private, history kept); `develop` created from `main` the same day. Only
-the description and topics below have been set; nothing else in this list has been changed yet.
+the description and topics below have been set (last on 2026-12-15); nothing else in this list has been changed yet.
 
 ## About
 
-- **Description:** `Open-source scientific calculator PWA: exact decimal math, programmer mode, function graphs and unit
-conversion, offline in your browser.` (set on 2026-12-14)
+- **Description:** `Calqo: open-source scientific, programmer and graphing calculator PWA with a math scratchpad,
+IEEE-754 inspector, exact decimal math and unit and currency conversion, offline in your browser.` (set on 2026-12-15)
 - **Website:** `https://scientific-calculator.damreboot.pl` (after the Firebase step below)
-- **Topics:** `calculator`, `scientific-calculator`, `svelte`, `svelte5`, `typescript`, `pwa`, `offline-first`,
-  `expression-parser`, `pratt-parser`, `decimal`, `bigint`, `graphing-calculator`, `unit-converter`, `open-source`
-  (set on 2026-12-14)
+- **Topics (18):** `calculator`, `scientific-calculator`, `programmer-calculator`, `graphing-calculator`,
+  `unit-converter`, `math`, `ieee-754`, `pwa`, `offline-first`, `local-first`, `svelte`, `svelte5`, `typescript`,
+  `decimal`, `bigint`, `expression-parser`, `codemirror`, `open-source` (set on 2026-12-15)
 - Show _Releases_ and _Packages_, hide _Deployments_.
 
 ```bash
 gh repo edit DamTchorzewski/scientific-calculator --homepage https://scientific-calculator.damreboot.pl \
-  --add-topic calculator,scientific-calculator,svelte,svelte5,typescript,pwa,offline-first,expression-parser,pratt-parser,decimal,bigint,graphing-calculator,unit-converter,open-source
+  --add-topic calculator,scientific-calculator,programmer-calculator,graphing-calculator,unit-converter,math,ieee-754,pwa,offline-first,local-first,svelte,svelte5,typescript,decimal,bigint,expression-parser,codemirror,open-source
 ```
 
 ## Checklist (now, while private)
