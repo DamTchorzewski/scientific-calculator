@@ -15,6 +15,8 @@ the date and the reason. A changed decision gets a new row; the old one says it 
 | [0006](adr/0006-publish-the-engine-as-an-npm-package.md)  | Publish the engine as `@damreboot/calc-engine` (tsup: ESM, CJS, d.ts) | accepted           |
 | [0007](adr/0007-own-canvas-renderer-for-graphs.md)        | Own canvas renderer for graphs, the same scene exported as SVG        | accepted           |
 | [0008](adr/0008-own-exact-unit-table.md)                  | Own exact unit table evaluated by the engine                          | accepted           |
+| [0009](adr/0009-own-service-worker-generated-at-build.md) | Own service worker, generated at build time                           | accepted           |
+| [0010](adr/0010-codemirror-6-for-the-scratchpad.md)       | CodeMirror 6 for the scratchpad editor, the math in our own engine    | accepted           |
 
 ## Other decisions
 
