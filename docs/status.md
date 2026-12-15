@@ -16,6 +16,8 @@ What works, what waits, what is missing, per milestone of [plan.md](plan.md). As
 
 ## Left before `v1.0.0`
 
+- A new hero GIF in the navy, cyan and amber look: `docs/images/hero.gif` still shows the old design; recording
+  needs ffmpeg, which this machine does not have.
 - Lighthouse on the live demo (Performance ≥ 95, the rest 100) once it is deployed.
 - `gitleaks detect` right before the switch to public: gitleaks did not run yet (not installed, Docker was not
   running). A `git grep` for key patterns over all 42 commits and their messages was clean on 2026-12-15.
