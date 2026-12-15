@@ -8,13 +8,10 @@ mode, function graphs and a unit converter, with no ads and no tracking.**
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00?style=flat&logo=svelte&logoColor=white)](https://svelte.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-> **Status:** feature-complete for `v1.0.0` and private until the launch ([docs/status.md](docs/status.md)). The hero
-> GIF, the live demo link and the comparison table arrive with the launch.
+> **Status:** feature-complete for `v1.0.0` and private until the launch ([docs/status.md](docs/status.md)). The live
+> demo link arrives with the launch.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-scientific-dark.png" />
-  <img src="docs/images/screenshot-scientific-light.png" alt="The scientific mode with a quadratic, a complex product and a variable in the history" width="960" />
-</picture>
+<img src="docs/images/hero.gif" alt="Exact decimals and complex numbers, then two graphs with their zeros and intersections, then programmer mode" width="960" />
 
 ## Features
 
@@ -38,6 +35,35 @@ mode, function graphs and a unit converter, with no ads and no tracking.**
 | Programmer                                                     | Graphs                                                    | Converter                                                    |
 | -------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------ |
 | ![Programmer mode](docs/images/screenshot-programmer-dark.png) | ![Function graphs](docs/images/screenshot-graph-dark.png) | ![Unit converter](docs/images/screenshot-converter-dark.png) |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-scientific-dark.png" />
+  <img src="docs/images/screenshot-scientific-light.png" alt="The scientific mode with a quadratic, a complex product and a variable in the history" width="960" />
+</picture>
+
+### Compared with other calculators
+
+|                  | Scientific Calculator                    | Windows Calculator                      | Google calculator        | Desmos                                 |
+| ---------------- | ---------------------------------------- | --------------------------------------- | ------------------------ | -------------------------------------- |
+| Source code      | open, MIT                                | open, MIT (graphing engine proprietary) | not stated               | not stated                             |
+| Runs on          | any modern browser, installable as a PWA | Windows                                 | Google Search            | web, Android, iOS                      |
+| Works offline    | yes                                      | not stated                              | not stated               | not stated                             |
+| Precision        | 50 significant digits                    | "infinite" for basic arithmetic         | not stated               | not stated                             |
+| Programmer tools | HEX DEC OCT BIN, QWORD to BYTE, bit keys | Programmer mode                         | base conversion          | not stated                             |
+| Function graphs  | yes, with zeros and intersections        | Graphing mode                           | yes, with zoom and pan   | Graphing Calculator                    |
+| Unit converter   | 10 categories                            | yes, also currency                      | yes, also currency       | not stated                             |
+| Matrices         | 2×2 and 3×3                              | not stated                              | not stated               | Matrix Calculator                      |
+| Date calculation | no                                       | yes                                     | not stated               | not stated                             |
+| Data sent        | none                                     | usage data, to Microsoft                | Google logs search terms | usage data, may use analytics services |
+| Price            | free                                     | included with Windows                   | not stated               | free; paid Desmos Professional         |
+
+Checked on 2026-12-15, only on the makers' own pages; "not stated" means those pages do not say, not that the feature
+is missing. Windows: [source repository](https://github.com/microsoft/calculator),
+[support article](https://support.microsoft.com/en-us/windows/apps/use-the-calculator-in-windows). Google:
+[help article](https://support.google.com/websearch/answer/3284611),
+[privacy policy](https://policies.google.com/privacy). Desmos: [terms](https://www.desmos.com/terms),
+[privacy policy](https://www.desmos.com/privacy), [about](https://www.desmos.com/about),
+[matrix calculator](https://www.desmos.com/matrix).
 
 ## Quick start
 
