@@ -120,7 +120,7 @@
   }
 
   let width = $state(0);
-  const height = $derived(Math.round(Math.min(520, Math.max(260, width * (pane ? 0.85 : 0.62)))));
+  const height = $derived(Math.round(Math.min(520, Math.max(260, width * (pane ? 0.72 : 0.62)))));
   let canvas: HTMLCanvasElement | undefined = $state();
   let cursor: { x: number; y: number } | null = $state(null);
 
@@ -470,6 +470,22 @@
     .pane .layout {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+  /* As a pane: the functions, then the plot, then the zeros and intersections. */
+  .pane .functions {
+    display: contents;
+  }
+  .pane .plot {
+    order: 1;
+  }
+  .pane .functions > .action {
+    justify-self: start;
+  }
+  .pane .sub,
+  .pane .points,
+  .pane .functions > .soft {
+    order: 2;
+    margin: 0;
   }
   .functions ol {
     display: grid;

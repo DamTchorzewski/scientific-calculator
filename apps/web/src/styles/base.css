@@ -33,9 +33,9 @@ main {
   padding: 0.5rem var(--gutter) 2rem;
 }
 
-/* The workbench's three panes want more room than one mode. */
-main:has(.workbench) {
-  max-width: 120rem;
+/* The workbench's three panes want more room than one mode; the header and footer follow. */
+body:has(.workbench) {
+  --page-width: 120rem;
 }
 
 main:focus,
