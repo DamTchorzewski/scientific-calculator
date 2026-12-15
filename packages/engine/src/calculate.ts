@@ -9,13 +9,20 @@ import { fromRadians, type CallSite } from "./functions";
 import * as M from "./matrix";
 import { CONSTANTS, isFunctionName, KEYWORDS } from "./names";
 import { parse, type ParseOptions } from "./parser";
+import { derivative, print, solveEquation } from "./symbolic";
+import { tokenize } from "./tokenizer";
+
+/** Commands with their own syntax (an equation), handled before parsing. */
+const ALGEBRA_COMMANDS = ["solve", "diff", "derivative"];
 
 /** The result of `calculate`: a real number, a complex number, a list or a matrix. */
 export type Value =
   | { kind: "number"; value: Decimal }
   | { kind: "complex"; re: Decimal; im: Decimal }
   | { kind: "list"; items: Value[] }
-  | { kind: "matrix"; rows: Decimal[][] };
+  | { kind: "matrix"; rows: Decimal[][] }
+  /** A symbolic result, such as the derivative `3x^2`: text the parser reads back. */
+  | { kind: "expression"; text: string };
 
 export interface CalculateOptions extends Omit<ParseOptions, "variables"> {
   /** Unit of angles for trigonometry. Default `rad`. */
@@ -35,9 +42,13 @@ export interface CalculateResult {
   value: Value;
   /** The variable that `x = …` assigned, lower case; the caller stores `value` under it. */
   assigned?: string;
+  /** For `solve(…)`: the unknown solved for; `value` is then the list of its roots. */
+  solvedFor?: string;
+  /** True when the roots were found numerically (polynomials above degree 2, other functions). */
+  approximate?: boolean;
 }
 
-const RESERVED = new Set(["ans", "i", ...CONSTANTS]);
+const RESERVED = new Set(["ans", "i", ...CONSTANTS, ...ALGEBRA_COMMANDS]);
 
 /** Whether a name can hold a value: not a function, constant, keyword, `ans` or `i`. */
 export function isAssignableName(name: string): boolean {
@@ -58,7 +69,7 @@ const ASSIGNMENT = /^(\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*)=(?!=)/;
  */
 export function calculate(input: string, options: CalculateOptions = {}): CalculateResult {
   const match = ASSIGNMENT.exec(input);
-  if (!match) return { value: run(input, options, 0) };
+  if (!match) return run(input, options, 0);
   const name = (match[2] as string).toLowerCase();
   const nameStart = (match[1] as string).length;
   if (!isAssignableName(name)) {
@@ -74,10 +85,19 @@ export function calculate(input: string, options: CalculateOptions = {}): Calcul
   if (body.trim() === "") {
     throw new CalcError("syntax", "“=” needs a value after it", offset - 1, offset);
   }
-  return { value: run(body, options, offset), assigned: name };
+  const result = run(body, options, offset);
+  if (result.value.kind === "expression") {
+    throw new CalcError(
+      "domain",
+      "A variable holds a value, not an expression",
+      offset,
+      input.length,
+    );
+  }
+  return { ...result, assigned: name };
 }
 
-function run(input: string, options: CalculateOptions, offset: number): Value {
+function run(input: string, options: CalculateOptions, offset: number): CalculateResult {
   const scope: Record<string, Value> = {};
   for (const [name, value] of Object.entries(options.scope ?? {})) {
     scope[name.toLowerCase()] = toValue(value);
@@ -89,17 +109,209 @@ function run(input: string, options: CalculateOptions, offset: number): Value {
     complex: options.complex ?? false,
   };
   try {
+    const command = algebraCommand(input);
+    if (command) return algebra(command, input, context, options);
     const tree = parse(input, {
       autoCloseBrackets: options.autoCloseBrackets,
       variables: [...Object.keys(scope), "i"],
     });
-    return simplify(evaluateValue(tree, context));
+    return { value: simplify(evaluateValue(tree, context)) };
   } catch (error) {
     if (error instanceof CalcError && offset > 0) {
       throw new CalcError(error.code, error.message, error.start + offset, error.end + offset);
     }
     throw error;
   }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Algebra: solve(equation[, unknown]) and diff(expression[, variable[, at]]). They take an equation, which the
+// expression parser has no syntax for, so they are recognised here before parsing.
+
+const ALGEBRA = /^(\s*)(solve|diff|derivative)\s*\(/i;
+
+interface AlgebraCommand {
+  name: "solve" | "diff";
+  /** The arguments: text and where it starts in the input. */
+  args: { text: string; start: number }[];
+}
+
+/** `solve(…)` or `diff(…)` taking the whole input, split into its top-level arguments. */
+function algebraCommand(input: string): AlgebraCommand | undefined {
+  const match = ALGEBRA.exec(input);
+  if (!match) return undefined;
+  const open = match[0].length - 1;
+  let depth = 0;
+  let close = -1;
+  const commas: number[] = [];
+  for (let k = open; k < input.length; k++) {
+    const c = input[k];
+    if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") {
+      depth--;
+      if (depth === 0) {
+        close = k;
+        break;
+      }
+    } else if ((c === "," || c === ";") && depth === 1) commas.push(k);
+  }
+  if (close === -1) {
+    throw new CalcError("syntax", "A bracket is not closed", open, open + 1);
+  }
+  if (input.slice(close + 1).trim() !== "") {
+    throw new CalcError(
+      "syntax",
+      `${(match[2] as string).toLowerCase()}(…) must be the whole line`,
+      close + 1,
+      input.length,
+    );
+  }
+  const bounds = [open, ...commas, close];
+  const args = bounds.slice(0, -1).map((b, k) => ({
+    text: input.slice(b + 1, bounds[k + 1]),
+    start: b + 1,
+  }));
+  const name = (match[2] as string).toLowerCase() === "solve" ? "solve" : "diff";
+  return { name, args };
+}
+
+/** Parses a piece of the input, with error positions in the whole input. */
+function parseAt(text: string, start: number, variables: string[]): Node {
+  try {
+    return parse(text, { variables });
+  } catch (error) {
+    if (error instanceof CalcError) {
+      throw new CalcError(error.code, error.message, error.start + start, error.end + start);
+    }
+    throw error;
+  }
+}
+
+function algebra(
+  command: AlgebraCommand,
+  input: string,
+  context: Context,
+  options: CalculateOptions,
+): CalculateResult {
+  const { name, args } = command;
+  const max = name === "solve" ? 2 : 3;
+  const first = args[0];
+  if (!first || first.text.trim() === "" || args.length > max) {
+    throw new CalcError(
+      "syntax",
+      name === "solve"
+        ? "solve takes an equation and, if needed, the unknown: solve(x^2 = 4, x)"
+        : "diff takes an expression, the variable and a point: diff(x^3, x, 2)",
+      0,
+      input.length,
+    );
+  }
+  const variableArg = args[1];
+  let variable: string;
+  if (variableArg) {
+    variable = variableArg.text.trim().toLowerCase();
+    if (!/^[a-z_][a-z0-9_]*$/.test(variable) || !isAssignableName(variable)) {
+      throw new CalcError(
+        "syntax",
+        "The second argument is the name of the unknown",
+        variableArg.start,
+        variableArg.start + variableArg.text.length,
+      );
+    }
+  } else {
+    variable = guessUnknown(first.text, first.start, context);
+  }
+  const known = Object.keys(context.scope).filter((k) => k !== variable);
+  const numbers: Record<string, Decimal> = {};
+  for (const k of known) {
+    const v = context.scope[k] as Value;
+    if (v.kind === "number") numbers[k] = v.value;
+  }
+  const variables = [...known, variable];
+
+  if (name === "solve") {
+    const parts = splitEquation(first.text, first.start);
+    const left = parseAt(parts[0].text, parts[0].start, variables);
+    let tree = left;
+    if (parts[1]) {
+      const right = parseAt(parts[1].text, parts[1].start, variables);
+      tree = { type: "binary", op: "-", left, right, start: left.start, end: right.end };
+    }
+    const solution = solveEquation(tree, variable, { angle: context.angle, scope: numbers });
+    return {
+      value: { kind: "list", items: solution.roots.map(fromComplex) },
+      solvedFor: variable,
+      approximate: solution.numeric,
+    };
+  }
+
+  if (first.text.includes("=")) {
+    const at = first.start + first.text.indexOf("=");
+    throw new CalcError("syntax", "diff takes an expression, not an equation", at, at + 1);
+  }
+  const tree = parseAt(first.text, first.start, variables);
+  const text = print(derivative(tree, variable));
+  const point = args[2];
+  if (!point) return { value: { kind: "expression", text } };
+  const where = run(point.text, options, point.start).value;
+  if (where.kind !== "number") {
+    throw new CalcError(
+      "domain",
+      "The point must be a real number",
+      point.start,
+      point.start + point.text.length,
+    );
+  }
+  return calculate(text, { ...options, scope: { ...numbers, [variable]: where.value } });
+}
+
+/** `lhs = rhs` split at its one top-level `=`; no `=` means `lhs = 0`. */
+function splitEquation(
+  text: string,
+  start: number,
+): [{ text: string; start: number }, { text: string; start: number }?] {
+  const positions = [...text.matchAll(/=/g)].map((m) => m.index);
+  if (positions.length === 0) return [{ text, start }];
+  if (positions.length > 1) {
+    const second = start + (positions[1] as number);
+    throw new CalcError("syntax", "An equation has one “=”", second, second + 1);
+  }
+  const at = positions[0] as number;
+  const left = text.slice(0, at);
+  const right = text.slice(at + 1);
+  if (left.trim() === "" || right.trim() === "") {
+    throw new CalcError(
+      "syntax",
+      "“=” needs an expression on both sides",
+      start + at,
+      start + at + 1,
+    );
+  }
+  return [
+    { text: left, start },
+    { text: right, start: start + at + 1 },
+  ];
+}
+
+/** The one name in the text that has no value: what to solve for or differentiate by. `x` when there is none. */
+function guessUnknown(text: string, start: number, context: Context): string {
+  const names = new Set<string>();
+  for (const token of tokenize(text.replace(/=/g, " "))) {
+    if (token.type !== "name") continue;
+    const n = token.value;
+    if (isFunctionName(n) || KEYWORDS.has(n) || RESERVED.has(n)) continue;
+    if (Object.hasOwn(context.scope, n)) continue;
+    names.add(n);
+  }
+  if (names.size > 1) {
+    throw new CalcError(
+      "syntax",
+      `Say which name to use: …, ${[...names][0] as string})`,
+      start,
+      start + text.length,
+    );
+  }
+  return [...names][0] ?? "x";
 }
 
 interface Context {
@@ -246,6 +458,8 @@ function negate(value: Value): Value {
       return { kind: "list", items: value.items.map(negate) };
     case "matrix":
       return { kind: "matrix", rows: M.scale(value.rows, new Decimal(-1)) };
+    case "expression":
+      throw new CalcError("domain", "An expression is not a number");
   }
 }
 
@@ -363,6 +577,21 @@ function call(name: string, args: Value[], node: Node, context: Context): Value 
       return { kind: "matrix", rows: M.inverse(first.rows, node) };
     case "transpose":
       return { kind: "matrix", rows: M.transpose(asMatrix(first, node, name)) };
+    case "linsolve": {
+      // A·x = b for a square A: x = A⁻¹·b, as a list.
+      const a = asMatrix(first, node, name);
+      const second = args[1] as Value;
+      const b =
+        second.kind === "list"
+          ? second.items.map((v) => [asReal(v, node, name)])
+          : asMatrix(second, node, name);
+      const column = b.length === 1 && a.length > 1 ? M.transpose(b) : b;
+      if (column.length !== a.length || column.some((row) => row.length !== 1)) {
+        fail(node, "linsolve needs b with one entry per row of A");
+      }
+      const x = M.mul(M.inverse(a, node), column, node);
+      return { kind: "list", items: x.map((row) => real(row[0] as Decimal)) };
+    }
   }
   if (first.kind === "complex") return complexCall(name, args, node, context);
   if (args.some((a) => a.kind === "complex")) {
@@ -444,5 +673,7 @@ export function formatValue(value: Value, options: FormatValueOptions = {}): str
       return `[${value.rows
         .map((row) => `[${row.map((x) => format(x, options)).join(separator)}]`)
         .join(separator)}]`;
+    case "expression":
+      return value.text;
   }
 }
