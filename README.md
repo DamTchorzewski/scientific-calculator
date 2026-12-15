@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="docs/images/logo.svg" alt="" width="56" height="56">
-</p>
-
-<h1 align="center">Calqo</h1>
+<h1 align="center"><img src="docs/images/logo.svg" alt="" width="40" height="40" align="absmiddle"> Calqo</h1>
 
 <p align="center"><b>A scientific calculator for the browser that also works offline.</b><br>
 Exact decimal results, a math scratchpad with units and currencies, a programmer mode with an IEEE-754 inspector, function graphs and a unit converter. No ads, no tracking.</p>
