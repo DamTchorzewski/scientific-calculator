@@ -22,6 +22,7 @@
     "deploy:firebase": "node scripts/deploy-firebase.mjs",
     "health": "node scripts/health-check.mjs",
     "release:package": "node scripts/release-package.mjs",
+    "rates:update": "node scripts/update-rates.mjs",
     "prepare": "husky"
   },
   "engines": {

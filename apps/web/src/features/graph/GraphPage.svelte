@@ -20,8 +20,9 @@
 
   let { title }: { title: string } = $props();
 
-  const LIGHT = ["#c2410c", "#1d4ed8", "#047857", "#7c3aed", "#be185d", "#0e7490"];
-  const DARK = ["#fb8a4c", "#8ab4ff", "#34d399", "#c4b5fd", "#f9a8d4", "#67e8f9"];
+  // Cyan and amber first (the design's two accents), then four more that keep 3:1 against the plot background.
+  const LIGHT = ["#0e7490", "#a14a06", "#047857", "#7c3aed", "#be185d", "#1d4ed8"];
+  const DARK = ["#22d3ee", "#fbbf24", "#34d399", "#c4b5fd", "#f9a8d4", "#8ab4ff"];
   const MAX = 6;
 
   interface Entry {
@@ -83,13 +84,39 @@
           const y = tidy(f(x), span);
           found.push({
             text: `f${(shown[a]?.index ?? 0) + 1} and f${(shown[b]?.index ?? 0) + 1} meet at (${label(x)}, ${label(y)})`,
-            marker: { x, y, color: theme.dark ? "#ecebe6" : "#1b1d21" },
+            marker: { x, y, color: theme.dark ? "#e6edf7" : "#0b1324" },
           });
         }
       }
     }
     return found.slice(0, 60);
   });
+
+  // Trace: the cursor follows one function; the arrow keys step along it and its value is announced.
+  let tracing = $state(false);
+  let traceIndex = $state(0);
+  let traceX = $state(0);
+  let traceAnnouncement = $state("");
+  const traced = $derived(tracing ? (shown[Math.min(traceIndex, shown.length - 1)] ?? null) : null);
+  const tracePoint = $derived.by(() => {
+    if (!traced) return null;
+    const y = (traced.fn as Fn)(traceX);
+    return {
+      x: traceX,
+      y,
+      label: `f${traced.index + 1}(${label(traceX)}) = ${Number.isFinite(y) ? label(y) : "undefined"}`,
+    };
+  });
+  function startTrace(): void {
+    tracing = !tracing;
+    if (tracing) {
+      traceX = cursor?.x ?? (view.xMin + view.xMax) / 2;
+      traceAnnouncement = tracePoint ? `Trace on. ${tracePoint.label}` : "Trace on";
+      canvas?.focus();
+    } else {
+      traceAnnouncement = "Trace off";
+    }
+  }
 
   let width = $state(0);
   const height = $derived(Math.round(Math.min(520, Math.max(260, width * 0.62))));
@@ -98,8 +125,8 @@
 
   const colors = $derived(
     theme.dark
-      ? { background: "#0f1114", grid: "#23272e", axis: "#8a8d93", text: "#a3a5ab" }
-      : { background: "#fbf9f4", grid: "#e6e0d3", axis: "#55565a", text: "#55565a" },
+      ? { background: "#060b16", grid: "#16213a", axis: "#7f8da6", text: "#9aa8bd" }
+      : { background: "#fbfcfe", grid: "#e1e7f0", axis: "#46546b", text: "#46546b" },
   );
   const scene = $derived(
     width > 0
@@ -107,7 +134,12 @@
           view,
           { width, height },
           shown.map((c) => ({ color: colorOf(c.index), fn: c.fn as Fn })),
-          points.map((p) => p.marker),
+          [
+            ...points.map((p) => p.marker),
+            ...(tracePoint && Number.isFinite(tracePoint.y)
+              ? [{ x: tracePoint.x, y: tracePoint.y, color: theme.dark ? "#fcd34d" : "#0b1324" }]
+              : []),
+          ],
           colors,
         )
       : null,
@@ -150,6 +182,7 @@
     const p = local(event);
     const size = { width, height };
     cursor = { x: fromPixelX(p.x, view, size), y: fromPixelY(p.y, view, size) };
+    if (tracing && pointers.size === 0) traceX = cursor.x;
     const before = pointers.get(event.pointerId);
     if (!before) return;
     pointers.set(event.pointerId, p);
@@ -186,6 +219,26 @@
   }
 
   function onCanvasKey(event: KeyboardEvent): void {
+    if (tracing && traced && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      const step = (view.xMax - view.xMin) / (event.shiftKey ? 20 : 200);
+      traceX += event.key === "ArrowLeft" ? -step : step;
+      if (traceX < view.xMin || traceX > view.xMax)
+        view = pan(view, event.key === "ArrowLeft" ? -step : step, 0);
+      traceAnnouncement = tracePoint?.label ?? "";
+      return;
+    }
+    if (tracing && (event.key === "ArrowUp" || event.key === "ArrowDown") && shown.length > 1) {
+      event.preventDefault();
+      traceIndex = (traceIndex + (event.key === "ArrowUp" ? 1 : shown.length - 1)) % shown.length;
+      traceAnnouncement = tracePoint?.label ?? "";
+      return;
+    }
+    if (event.key === "t" || event.key === "T") {
+      event.preventDefault();
+      startTrace();
+      return;
+    }
     const stepX = (view.xMax - view.xMin) / 10;
     const stepY = (view.yMax - view.yMin) / 10;
     const moves: Record<string, () => void> = {
@@ -333,6 +386,10 @@
           Move over the graph to read coordinates.
         {/if}
       </p>
+      {#if tracePoint}
+        <p class="trace" data-testid="trace">Trace · {tracePoint.label}</p>
+      {/if}
+      <p class="visually-hidden" role="status" aria-live="polite">{traceAnnouncement}</p>
       <div class="tools">
         <button
           type="button"
@@ -355,13 +412,24 @@
         <button type="button" class="action" onclick={() => (view = { ...DEFAULT_VIEW })}>
           Reset view
         </button>
+        <button
+          type="button"
+          class="action"
+          aria-pressed={tracing}
+          disabled={shown.length === 0}
+          onclick={startTrace}
+        >
+          Trace
+        </button>
         <span class="spacer"></span>
         <button type="button" class="action" onclick={exportPng}>Export PNG</button>
         <button type="button" class="action" onclick={exportSvg}>Export SVG</button>
       </div>
       <p id="graph-help" class="soft help">
         Drag or use the arrow keys to move, the wheel, pinch or <kbd>+</kbd> <kbd>−</kbd> to zoom,
-        <kbd>0</kbd> to reset. Angles are in radians.
+        <kbd>0</kbd> to reset. <kbd>T</kbd> traces: <kbd>←</kbd> <kbd>→</kbd> step along the
+        function (<kbd>Shift</kbd> for bigger steps), <kbd>↑</kbd> <kbd>↓</kbd> switch the function. Angles
+        are in radians.
       </p>
     </div>
   </div>
@@ -495,6 +563,16 @@
     margin: 0;
     font-family: var(--font-mono);
     font-size: 0.875rem;
+  }
+  .trace {
+    margin: 0;
+    color: var(--amber);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .action[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
   .tools {
     display: flex;

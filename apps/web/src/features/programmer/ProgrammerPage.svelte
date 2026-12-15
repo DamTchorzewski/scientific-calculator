@@ -9,6 +9,7 @@
   } from "@damreboot/calc-engine";
   import { cleanPaste } from "$lib/editing";
   import { readStored, writeStored } from "$lib/storage";
+  import FloatInspector from "./FloatInspector.svelte";
 
   let { title }: { title: string } = $props();
 
@@ -158,189 +159,202 @@
   }
 </script>
 
-<section class="programmer" aria-labelledby="prog-title">
-  <div class="head">
-    <h1 id="prog-title" tabindex="-1">{title}</h1>
-    <div class="settings">
-      <fieldset class="segmented">
-        <legend class="visually-hidden">Word size</legend>
-        {#each WORDS as [size, label] (size)}
-          <label>
-            <input
-              type="radio"
-              name="word"
-              checked={settings.wordSize === size}
-              onchange={() => {
-                change({ wordSize: size });
-              }}
-            />
-            <span>{label}</span>
-          </label>
-        {/each}
-      </fieldset>
-      <fieldset class="segmented">
-        <legend class="visually-hidden">Sign</legend>
-        {#each [true, false] as signed (signed)}
-          <label>
-            <input
-              type="radio"
-              name="signed"
-              checked={settings.signed === signed}
-              onchange={() => {
-                change({ signed });
-              }}
-            />
-            <span>{signed ? "Signed" : "Unsigned"}</span>
-          </label>
-        {/each}
-      </fieldset>
-    </div>
-  </div>
-
-  <div class="display">
-    <p class="previous">{previous}</p>
-    <label class="visually-hidden" for="prog-expression">Expression</label>
-    <input
-      bind:this={input}
-      id="prog-expression"
-      class="expression"
-      type="text"
-      autocomplete="off"
-      autocapitalize="off"
-      spellcheck="false"
-      placeholder="0xFF and 0b1010"
-      value={expression}
-      aria-invalid={live.ok ? undefined : "true"}
-      aria-describedby={live.ok ? undefined : "prog-error"}
-      oninput={(e) => {
-        expression = e.currentTarget.value;
-      }}
-      onkeydown={onKeydown}
-      onpaste={onPaste}
-    />
-    {#if !live.ok}
-      <p id="prog-error" class="error">{live.message}</p>
-    {/if}
-    <fieldset class="bases">
-      <legend class="visually-hidden">Input base and the value in every base</legend>
-      {#each BASES as [base, label, name] (base)}
-        <label class="base" class:active={settings.base === base}>
-          <input
-            type="radio"
-            name="base"
-            checked={settings.base === base}
-            onchange={() => {
-              change({ base });
-            }}
-          />
-          <span class="base-label" title={name}>{label}</span>
-          <output class="base-value" data-testid="base-{label.toLowerCase()}">
-            {text(shown, base, true)}
-          </output>
-        </label>
-      {/each}
-    </fieldset>
-    <p class="visually-hidden" role="status" aria-live="polite" data-testid="prog-announcement">
-      {announcement}
-    </p>
-  </div>
-
-  <div class="bitpad" role="group" aria-label="Bits, click to flip">
-    {#each nibbles as nibble, n (n)}
-      <div class="nibble">
-        <div class="nibble-bits">
-          {#each nibble as bit, k (k)}
-            {@const index = n * 4 + k}
-            <button
-              type="button"
-              class="bit"
-              aria-pressed={bit}
-              onclick={() => {
-                flip(index);
-              }}
-            >
-              <span class="visually-hidden">Bit {settings.wordSize - 1 - index}</span>
-              {bit ? "1" : "0"}
-            </button>
+<div class="workbench">
+  <section class="programmer" aria-labelledby="prog-title">
+    <div class="head">
+      <h1 id="prog-title" tabindex="-1">{title}</h1>
+      <div class="settings">
+        <fieldset class="segmented">
+          <legend class="visually-hidden">Word size</legend>
+          {#each WORDS as [size, label] (size)}
+            <label>
+              <input
+                type="radio"
+                name="word"
+                checked={settings.wordSize === size}
+                onchange={() => {
+                  change({ wordSize: size });
+                }}
+              />
+              <span>{label}</span>
+            </label>
           {/each}
-        </div>
-        <span class="nibble-index" aria-hidden="true">{settings.wordSize - 4 - n * 4}</span>
+        </fieldset>
+        <fieldset class="segmented">
+          <legend class="visually-hidden">Sign</legend>
+          {#each [true, false] as signed (signed)}
+            <label>
+              <input
+                type="radio"
+                name="signed"
+                checked={settings.signed === signed}
+                onchange={() => {
+                  change({ signed });
+                }}
+              />
+              <span>{signed ? "Signed" : "Unsigned"}</span>
+            </label>
+          {/each}
+        </fieldset>
       </div>
-    {/each}
-  </div>
+    </div>
 
-  <div class="pads">
-    <div class="keys ops" role="group" aria-label="Operators">
-      {#each OPERATORS as [label, insertText, name] (label)}
-        <button
-          type="button"
-          class="key op"
-          aria-label={/[A-Za-z]/.test(label) && label.toLowerCase() !== name.toLowerCase()
-            ? `${label}, ${name}`
-            : name}
-          onclick={() => {
-            insert(insertText);
-          }}
-        >
-          {label}
-        </button>
+    <div class="display">
+      <p class="previous">{previous}</p>
+      <label class="visually-hidden" for="prog-expression">Expression</label>
+      <input
+        bind:this={input}
+        id="prog-expression"
+        class="expression"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder="0xFF and 0b1010"
+        value={expression}
+        aria-invalid={live.ok ? undefined : "true"}
+        aria-describedby={live.ok ? undefined : "prog-error"}
+        oninput={(e) => {
+          expression = e.currentTarget.value;
+        }}
+        onkeydown={onKeydown}
+        onpaste={onPaste}
+      />
+      {#if !live.ok}
+        <p id="prog-error" class="error">{live.message}</p>
+      {/if}
+      <fieldset class="bases">
+        <legend class="visually-hidden">Input base and the value in every base</legend>
+        {#each BASES as [base, label, name] (base)}
+          <label class="base" class:active={settings.base === base}>
+            <input
+              type="radio"
+              name="base"
+              checked={settings.base === base}
+              onchange={() => {
+                change({ base });
+              }}
+            />
+            <span class="base-label" title={name}>{label}</span>
+            <output class="base-value" data-testid="base-{label.toLowerCase()}">
+              {text(shown, base, true)}
+            </output>
+          </label>
+        {/each}
+      </fieldset>
+      <p class="visually-hidden" role="status" aria-live="polite" data-testid="prog-announcement">
+        {announcement}
+      </p>
+    </div>
+
+    <div class="bitpad" role="group" aria-label="Bits, click to flip">
+      {#each nibbles as nibble, n (n)}
+        <div class="nibble">
+          <div class="nibble-bits">
+            {#each nibble as bit, k (k)}
+              {@const index = n * 4 + k}
+              <button
+                type="button"
+                class="bit"
+                aria-pressed={bit}
+                onclick={() => {
+                  flip(index);
+                }}
+              >
+                <span class="visually-hidden">Bit {settings.wordSize - 1 - index}</span>
+                {bit ? "1" : "0"}
+              </button>
+            {/each}
+          </div>
+          <span class="nibble-index" aria-hidden="true">{settings.wordSize - 4 - n * 4}</span>
+        </div>
       {/each}
     </div>
-    <div class="keys digits" role="group" aria-label="Digits">
-      {#each DIGITS as d (d)}
+
+    <div class="pads">
+      <div class="keys ops" role="group" aria-label="Operators">
+        {#each OPERATORS as [label, insertText, name] (label)}
+          <button
+            type="button"
+            class="key op"
+            aria-label={/[A-Za-z]/.test(label) && label.toLowerCase() !== name.toLowerCase()
+              ? `${label}, ${name}`
+              : name}
+            onclick={() => {
+              insert(insertText);
+            }}
+          >
+            {label}
+          </button>
+        {/each}
+      </div>
+      <div class="keys digits" role="group" aria-label="Digits">
+        {#each DIGITS as d (d)}
+          <button
+            type="button"
+            class="key"
+            disabled={!digitAllowed(d)}
+            onclick={() => {
+              insert(d);
+            }}
+          >
+            {d}
+          </button>
+        {/each}
         <button
           type="button"
-          class="key"
-          disabled={!digitAllowed(d)}
+          class="key util"
+          aria-label="C, Clear"
           onclick={() => {
-            insert(d);
+            expression = "";
+            value = 0n;
+            previous = "";
           }}
         >
-          {d}
+          C
         </button>
-      {/each}
-      <button
-        type="button"
-        class="key util"
-        aria-label="C, Clear"
-        onclick={() => {
-          expression = "";
-          value = 0n;
-          previous = "";
-        }}
-      >
-        C
-      </button>
-      <button
-        type="button"
-        class="key util"
-        aria-label="Delete last character"
-        onclick={() => {
-          expression = expression.slice(0, -1);
-        }}
-      >
-        ⌫
-      </button>
-      <button
-        type="button"
-        class="key util"
-        aria-label="Change sign"
-        onclick={() => {
-          setValue(
-            settings.signed
-              ? BigInt.asIntN(settings.wordSize, -shown)
-              : BigInt.asUintN(settings.wordSize, -shown),
-          );
-        }}
-      >
-        ±
-      </button>
-      <button type="button" class="key eq" aria-label="Equals" onclick={equals}>=</button>
+        <button
+          type="button"
+          class="key util"
+          aria-label="Delete last character"
+          onclick={() => {
+            expression = expression.slice(0, -1);
+          }}
+        >
+          ⌫
+        </button>
+        <button
+          type="button"
+          class="key util"
+          aria-label="Change sign"
+          onclick={() => {
+            setValue(
+              settings.signed
+                ? BigInt.asIntN(settings.wordSize, -shown)
+                : BigInt.asUintN(settings.wordSize, -shown),
+            );
+          }}
+        >
+          ±
+        </button>
+        <button type="button" class="key eq" aria-label="Equals" onclick={equals}>=</button>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+  <FloatInspector />
+</div>
 
 <style>
+  .workbench {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 80rem) {
+    .workbench {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
   .programmer {
     display: grid;
     gap: 1rem;

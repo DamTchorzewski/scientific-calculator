@@ -1,59 +1,66 @@
-/* Design tokens: the light theme is warm paper and ink, the dark theme graphite with the same signal orange.
-   Contrast pairs are checked by the axe tests in tests/e2e/a11y.spec.ts (WCAG 2.2 AA). See docs/frontend.md. */
+/* Design tokens: a near-black navy instrument panel in the dark theme, cool paper and navy ink in the light theme,
+   cyan for the active and primary things, amber for values and the second series. Contrast pairs are checked by the
+   axe tests in tests/e2e/a11y.spec.ts (WCAG 2.2 AA). See docs/frontend.md. */
 
 :root {
   color-scheme: light;
   --font-ui: "IBM Plex Sans Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --paper: #f3f0e8;
-  --surface: #e9e4d8;
-  --surface-strong: #ddd6c6;
-  --ink: #1b1d21;
-  --ink-soft: #55565a;
-  --line: #cfc7b5;
-  --accent: #c2410c;
+  --paper: #f3f6fb;
+  --surface: #e6ecf5;
+  --surface-strong: #d6dfec;
+  --panel: #fbfcfe;
+  --ink: #0b1324;
+  --ink-soft: #46546b;
+  --line: #c3cede;
+  --accent: #0e7490;
   --accent-ink: #ffffff;
-  --accent-soft: #f6dccd;
+  --accent-soft: #d3eef4;
+  --amber: #a14a06;
+  --amber-soft: #fbecd2;
   --focus: #1d4ed8;
   --danger: #b42318;
 
-  --display-bg: #1b1d21;
-  --display-ink: #f3f0e8;
-  --display-soft: #b9b5ab;
+  --display-bg: #0b1324;
+  --display-ink: #e6f6fb;
+  --display-soft: #a6b5ca;
   --display-error: #ff9b8f;
 
-  --key: #fbf9f4;
-  --key-edge: #cdc5b3;
-  --key-op: #e3ddcf;
-  --key-fn: #efebe1;
+  --key: #fbfcfe;
+  --key-edge: #c3cede;
+  --key-op: #dde5f0;
+  --key-fn: #edf1f7;
 
-  --page-width: 72rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  --page-width: 90rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
   --radius: 12px;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #121417;
-  --surface: #1c1f24;
-  --surface-strong: #262a31;
-  --ink: #ecebe6;
-  --ink-soft: #a3a5ab;
-  --line: #31353d;
-  --accent: #fb8a4c;
-  --accent-ink: #1b1d21;
-  --accent-soft: #3a2418;
-  --focus: #8ab4ff;
+  --paper: #080d18;
+  --surface: #111a2c;
+  --surface-strong: #1a2640;
+  --panel: #0c1322;
+  --ink: #e6edf7;
+  --ink-soft: #9aa8bd;
+  --line: #22304b;
+  --accent: #22d3ee;
+  --accent-ink: #04212a;
+  --accent-soft: #0b3442;
+  --amber: #fbbf24;
+  --amber-soft: #3a2a08;
+  --focus: #fcd34d;
   --danger: #ff8a80;
 
-  --display-bg: #0a0b0d;
-  --display-ink: #ffd9b8;
-  --display-soft: #9b8f84;
+  --display-bg: #050913;
+  --display-ink: #7ce8f8;
+  --display-soft: #8b9bb3;
   --display-error: #ff8a80;
 
-  --key: #22262c;
-  --key-edge: #121417;
-  --key-op: #2c3139;
-  --key-fn: #1d2025;
+  --key: #131c2e;
+  --key-edge: #050913;
+  --key-op: #1b2742;
+  --key-fn: #0f1727;
 }
