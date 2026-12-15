@@ -12,7 +12,7 @@ converter, with no ads and no tracking.**
 > **Status:** feature-complete for `v1.0.0` and private until the launch ([docs/status.md](docs/status.md)). The live
 > demo link arrives with the launch.
 
-<img src="docs/images/hero.gif" alt="Exact decimals and complex numbers, then two graphs with their zeros and intersections, then programmer mode" width="960" />
+<img src="docs/images/hero.gif" alt="The workbench: a scratchpad sheet with PLN and EUR, a percentage and solve, then a second graph, then bits flipped in the IEEE-754 inspector" width="960" />
 
 ## Features
 
