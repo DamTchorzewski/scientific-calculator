@@ -4,18 +4,28 @@ The look and the rules of the web app. Tokens live in `apps/web/src/styles/token
 
 ## Direction
 
-An instrument, not a toy: warm **paper and ink** in the light theme, **graphite** in the dark theme, and one signal
-**orange** for the equals key, the active mode and focus-adjacent accents. The display is always dark, like the
-LCD of a real calculator, with warm digits in the dark theme.
+An instrument panel: a **near-black navy** dark theme and cool **paper and navy ink** in the light theme, **cyan**
+for the active and primary things (the selected mode, the first graph, the mantissa bits) and **amber** for values
+and the second series (scratchpad numbers, the exponent bits, the exact decimal). Numerals are always mono. The
+display stays dark in both themes. The app is called **Calqo** (`PRODUCT_NAME` in `src/lib/routes.ts`).
 
 | Token          | Light     | Dark      | Used for                                         |
 | -------------- | --------- | --------- | ------------------------------------------------ |
-| `--paper`      | `#f3f0e8` | `#121417` | page background                                  |
-| `--ink`        | `#1b1d21` | `#ecebe6` | text                                             |
-| `--ink-soft`   | `#55565a` | `#a3a5ab` | secondary text (AA on `--paper` and `--surface`) |
-| `--accent`     | `#c2410c` | `#fb8a4c` | equals key, active mode underline                |
-| `--focus`      | `#1d4ed8` | `#8ab4ff` | the focus ring (2 px, offset 2 px)               |
-| `--display-bg` | `#1b1d21` | `#0a0b0d` | the result display                               |
+| `--paper`      | `#f3f6fb` | `#080d18` | page background                                  |
+| `--panel`      | `#fbfcfe` | `#0c1322` | panes and cards                                  |
+| `--ink`        | `#0b1324` | `#e6edf7` | text                                             |
+| `--ink-soft`   | `#46546b` | `#9aa8bd` | secondary text (AA on `--paper` and `--surface`) |
+| `--accent`     | `#0e7490` | `#22d3ee` | cyan: active mode, first series, primary keys    |
+| `--amber`      | `#a14a06` | `#fbbf24` | amber: values, second series, exponent bits      |
+| `--focus`      | `#1d4ed8` | `#fcd34d` | the focus ring (2 px, offset 2 px)               |
+| `--display-bg` | `#0b1324` | `#050913` | the result display                               |
+
+## Layout
+
+- One mode a page; `/workbench` puts the scratchpad, the plotter and the IEEE-754 inspector in three columns from
+  96rem, two from 64rem (the inspector below), one below that. The page widens to 120rem there.
+- The scratchpad and graph pages take a `pane` prop: an `h2` instead of the `h1`, and no side tools.
+- The bit grid sizes itself by its own width (a container query), so it fits a pane and a full page.
 
 ## Type
 
