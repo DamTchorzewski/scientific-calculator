@@ -1,6 +1,6 @@
 {
   "name": "@damreboot/calc-engine",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Expression parser and evaluator with exact decimal math (decimal.js), angle modes, and a 64-bit programmer mode. No eval.",
   "author": "DamReboot IT Damian Chabracki",
   "license": "MIT",

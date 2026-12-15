@@ -1,6 +1,6 @@
 {
   "name": "@scientific-calculator/web",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "The Svelte PWA of scientific-calculator: basic, scientific, programmer, graph and converter modes.",
   "author": "DamReboot IT Damian Chabracki",
   "license": "MIT",
