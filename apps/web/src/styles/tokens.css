@@ -1,0 +1,66 @@
+/* Design tokens: a near-black navy instrument panel in the dark theme, cool paper and navy ink in the light theme,
+   cyan for the active and primary things, amber for values and the second series. Contrast pairs are checked by the
+   axe tests in tests/e2e/a11y.spec.ts (WCAG 2.2 AA). See docs/frontend.md. */
+
+:root {
+  color-scheme: light;
+  --font-ui: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --paper: #f3f6fb;
+  --surface: #e6ecf5;
+  --surface-strong: #d6dfec;
+  --panel: #fbfcfe;
+  --ink: #0b1324;
+  --ink-soft: #46546b;
+  --line: #c3cede;
+  --accent: #0e7490;
+  --accent-ink: #ffffff;
+  --accent-soft: #d3eef4;
+  --amber: #a14a06;
+  --amber-soft: #fbecd2;
+  --focus: #1d4ed8;
+  --danger: #b42318;
+
+  --display-bg: #0b1324;
+  --display-ink: #e6f6fb;
+  --display-soft: #a6b5ca;
+  --display-error: #ff9b8f;
+
+  --key: #fbfcfe;
+  --key-edge: #c3cede;
+  --key-op: #dde5f0;
+  --key-fn: #edf1f7;
+
+  --page-width: 90rem;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #080d18;
+  --surface: #111a2c;
+  --surface-strong: #1a2640;
+  --panel: #0c1322;
+  --ink: #e6edf7;
+  --ink-soft: #9aa8bd;
+  --line: #22304b;
+  --accent: #22d3ee;
+  --accent-ink: #04212a;
+  --accent-soft: #0b3442;
+  --amber: #fbbf24;
+  --amber-soft: #3a2a08;
+  --focus: #fcd34d;
+  --danger: #ff8a80;
+
+  --display-bg: #050913;
+  --display-ink: #7ce8f8;
+  --display-soft: #8b9bb3;
+  --display-error: #ff8a80;
+
+  --key: #131c2e;
+  --key-edge: #050913;
+  --key-op: #1b2742;
+  --key-fn: #0f1727;
+}

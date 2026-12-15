@@ -1,0 +1,30 @@
+{
+  "name": "Calqo",
+  "short_name": "Calqo",
+  "description": "Exact decimal math, a math scratchpad, programmer mode, function graphs and unit conversion. Works offline.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Workbench", "url": "/workbench" },
+    { "name": "Scientific", "url": "/scientific" },
+    { "name": "Programmer", "url": "/programmer" },
+    { "name": "Graph", "url": "/graph" },
+    { "name": "Converter", "url": "/converter" }
+  ]
+}

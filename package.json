@@ -1,0 +1,62 @@
+{
+  "name": "scientific-calculator",
+  "version": "1.0.0",
+  "description": "Open-source scientific calculator PWA: exact decimal math, programmer mode, function graphs and unit conversion, offline in your browser.",
+  "author": "DamReboot IT Damian Chabracki",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @scientific-calculator/web dev",
+    "build": "pnpm -r build && node scripts/postbuild.mjs",
+    "preview": "pnpm --filter @scientific-calculator/web preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc -p tsconfig.json && pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "changelog": "git-cliff -o CHANGELOG.md",
+    "deploy:firebase": "node scripts/deploy-firebase.mjs",
+    "health": "node scripts/health-check.mjs",
+    "release:package": "node scripts/release-package.mjs",
+    "rates:update": "node scripts/update-rates.mjs",
+    "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "lint-staged": {
+    "*.{ts,svelte,js,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{md,json,css,yml,yaml,html}": [
+      "prettier --write"
+    ]
+  },
+  "packageManager": "pnpm@11.18.0",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "git-cliff": "^2.14.2",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.61.0",
+    "svelte-eslint-parser": "^1.13.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}
