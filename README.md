@@ -12,7 +12,7 @@ Exact decimal results, a math scratchpad with units and currencies, a programmer
   <img alt="PWA offline" src="https://img.shields.io/badge/PWA-offline-0891b2?style=flat">
 </p>
 
-<p align="center"><img src="docs/images/boards/hero.png" alt="Calqo on a laptop and a phone: the workbench with the scratchpad, the plotter and the IEEE-754 inspector, and function graphs on the phone" width="100%"></p>
+<p align="center"><img src="docs/images/showcase.gif" alt="Calqo on a laptop and a phone: the workbench, the scratchpad, scientific mode, programmer mode, graphs and the unit converter" width="100%"></p>
 
 ## Features
 
@@ -40,24 +40,6 @@ Exact decimal results, a math scratchpad with units and currencies, a programmer
 - **Accessible and offline**: results announced to screen readers, WCAG 2.2 AA in light and dark themes, an installable
   PWA that works without a connection; nothing leaves your browser.
 - **Reusable engine**: [`@damreboot/calc-engine`](packages/engine/README.md), a typed ESM + CJS package.
-
-## Screenshots
-
-<p align="center"><img src="docs/images/hero.gif" alt="The workbench: a scratchpad sheet with PLN and EUR, a percentage and solve, then a second graph, then bits flipped in the IEEE-754 inspector" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/scratchpad.png" alt="The math scratchpad: one calculation a line with PLN and EUR, percentages, units and solve" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/scientific.png" alt="The scientific mode: a quadratic, 0.1 + 0.2 = 0.3 and a factorial in the history" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/programmer.png" alt="Programmer mode with HEX, DEC, OCT and BIN, and the IEEE-754 inspector with its bit grid" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/graph.png" alt="Two function graphs with their zeros and intersections listed" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/converter.png" alt="The unit converter with data units" width="100%"></p>
-
-<p align="center"><img src="docs/images/boards/phones.png" alt="Calqo on three phones: the scientific mode, function graphs and programmer mode" width="100%"></p>
-
-Regenerate them with `pnpm readme:shots` and `pnpm readme:boards` ([scripts/readme-boards.mjs](scripts/readme-boards.mjs)).
 
 ## How it compares
 
@@ -195,7 +177,7 @@ See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md); issues labelled `good fi
 
 ---
 
-<p align="center"><a href="https://damreboot.pl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/company-dark.svg"><img src="docs/images/damreboot/company-light.svg" alt="damreboot.pl: company website" height="36"></picture></a><a href="https://www.linkedin.com/in/damian-tchorzewski-3b2388275/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/linkedin-dark.svg"><img src="docs/images/damreboot/linkedin-light.svg" alt="LinkedIn: let's connect" height="36"></picture></a><a href="mailto:damianchabracki@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/email-dark.svg"><img src="docs/images/damreboot/email-light.svg" alt="E-mail: write to me" height="36"></picture></a><a href="https://github.com/DamTchorzewski/scientific-calculator/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/release-dark.svg"><img src="docs/images/damreboot/release-light.svg" alt="MIT licence and the latest release" height="36"></picture></a></p>
+<p align="center"><a href="https://damreboot.pl"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/company-dark.svg"><img src="docs/images/damreboot/company-light.svg" alt="damreboot.pl: company website" height="36"></picture></a><a href="https://www.linkedin.com/in/damian-tchorzewski-3b2388275/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/linkedin-dark.svg"><img src="docs/images/damreboot/linkedin-light.svg" alt="LinkedIn: let's connect" height="36"></picture></a><a href="mailto:damianchabracki@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/email-dark.svg"><img src="docs/images/damreboot/email-light.svg" alt="E-mail: write to me" height="36"></picture></a><a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/license-dark.svg"><img src="docs/images/damreboot/license-light.svg" alt="MIT License" height="36"></picture></a><a href="https://github.com/DamTchorzewski/scientific-calculator/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/version-dark.svg"><img src="docs/images/damreboot/version-light.svg" alt="Latest release v1.0.0" height="36"></picture></a></p>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/damreboot/engineered-dark.svg"><img src="docs/images/damreboot/engineered-light.svg" alt="" height="33" align="middle"></picture> Engineered by <b>Damian Chabracki</b> (DamReboot IT)
