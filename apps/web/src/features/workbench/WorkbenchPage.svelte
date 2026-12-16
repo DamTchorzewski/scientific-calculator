@@ -18,11 +18,11 @@
     <div class="slot">
       <ScratchpadPage title="Scratchpad" pane />
     </div>
-    <div class="slot boxed">
+    <div class="slot">
       <GraphPage title="Plotter" pane />
     </div>
     <div class="slot">
-      <FloatInspector />
+      <FloatInspector pane />
     </div>
   </div>
 </section>
@@ -30,7 +30,7 @@
 <style>
   .workbench {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
   }
   .intro {
     display: flex;
@@ -40,26 +40,26 @@
   }
   h1 {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
   .soft {
     margin: 0;
     color: var(--ink-soft);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
   .panes {
     display: grid;
     gap: 1rem;
-    align-items: start;
+    align-items: stretch;
   }
+  /* Every pane is a card of the same height: the component inside draws its title bar and footer. */
   .slot {
     min-width: 0;
-  }
-  .boxed {
-    padding: 1rem;
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset;
   }
   @media (min-width: 64rem) {
     .panes {
@@ -72,6 +72,7 @@
   @media (min-width: 96rem) {
     .panes {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+      min-height: calc(100dvh - 9.5rem);
     }
     .slot:last-child {
       grid-column: auto;

@@ -467,6 +467,19 @@ export function sheetVariables(results: readonly LineResult[]): string[] {
   return names;
 }
 
+/**
+ * How a line's result chip is coloured: `input` for a variable set to a plain number (with an optional unit or
+ * percent), `computed` for a variable worked out from an expression, none for everything else.
+ */
+export function lineTone(
+  line: string,
+  result: LineResult | undefined,
+): "input" | "computed" | undefined {
+  if (result?.kind !== "value" || !result.assigned) return undefined;
+  const right = stripComment(line).split("=").slice(1).join("=").trim();
+  return /^[-+]?[\d.,_\s]+(?:%|\s*[A-Za-zµ°$€£¥]+)?$/.test(right) ? "input" : "computed";
+}
+
 /** The starting sheet: shows what the scratchpad reads. */
 export const SAMPLE_SHEET = `// Salary
 netto = 12000 PLN

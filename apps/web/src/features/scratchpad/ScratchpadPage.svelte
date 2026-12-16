@@ -3,7 +3,13 @@
   import type { AngleUnit } from "@damreboot/calc-engine";
   import { currentRates, fetchRates, type RateTable } from "$lib/currency";
   import { download } from "$lib/download";
-  import { evaluateSheet, SAMPLE_SHEET, sheetVariables, type LineResult } from "$lib/scratchpad";
+  import {
+    evaluateSheet,
+    lineTone,
+    SAMPLE_SHEET,
+    sheetVariables,
+    type LineResult,
+  } from "$lib/scratchpad";
   import { readStored, writeStored } from "$lib/storage";
   import { createEditor, type ScratchpadEditor } from "./editor";
 
@@ -64,9 +70,9 @@
 
   // The results column follows the text, the rates and the angle unit.
   $effect(() => {
-    const views = results.map((r) =>
+    const views = results.map((r, k) =>
       r.kind === "value"
-        ? { text: r.display, error: false }
+        ? { text: r.display, error: false, tone: lineTone(lines[k] ?? "", r) }
         : r.kind === "error"
           ? { text: r.message, error: true }
           : null,
@@ -146,6 +152,7 @@
         </span>
         <span>
           {errors ? `${String(errors)} line${errors === 1 ? "" : "s"} with errors` : "No errors"}
+          <span class="local">· worked out on this device</span>
         </span>
       </p>
       <p class="visually-hidden" role="status" aria-live="polite" data-testid="pad-announcement">
@@ -229,8 +236,29 @@
   .pane .title {
     font-size: 1rem;
   }
+  /* As a workbench pane: a title bar, the editor filling the card, the status line as its footer. */
+  .pane {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 100%;
+  }
+  .pane .head {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
   .pane .panes {
+    flex: 1;
     grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .pane .editor-pane {
+    grid-template-rows: minmax(0, 1fr) auto;
+    border: 0;
+    border-radius: 0;
+  }
+  .pane .editor {
+    max-height: none;
   }
   .pane .editor,
   .pane .editor :global(.cm-editor) {
@@ -333,6 +361,9 @@
     color: var(--ink-soft);
     font-family: var(--font-mono);
     font-size: 0.75rem;
+  }
+  .local {
+    opacity: 0.85;
   }
   .side {
     display: grid;

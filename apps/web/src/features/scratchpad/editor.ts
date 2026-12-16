@@ -18,6 +18,8 @@ import {
 export interface LineView {
   text: string;
   error: boolean;
+  /** `input`: a variable set to a plain value; `computed`: a variable worked out from others. */
+  tone?: "input" | "computed" | undefined;
 }
 
 const setResults = StateEffect.define<(LineView | null)[]>();
@@ -27,11 +29,19 @@ class ResultWidget extends WidgetType {
     super();
   }
   override eq(other: ResultWidget): boolean {
-    return other.view.text === this.view.text && other.view.error === this.view.error;
+    return (
+      other.view.text === this.view.text &&
+      other.view.error === this.view.error &&
+      other.view.tone === this.view.tone
+    );
   }
   override toDOM(): HTMLElement {
     const span = document.createElement("span");
-    span.className = this.view.error ? "cm-result cm-result-error" : "cm-result";
+    span.className = this.view.error
+      ? "cm-result cm-result-error"
+      : this.view.tone
+        ? `cm-result cm-result-${this.view.tone}`
+        : "cm-result";
     // The results are read out by the page's own list and status line, not from inside the editor.
     span.setAttribute("aria-hidden", "true");
     span.textContent = this.view.text;
@@ -148,6 +158,16 @@ const theme = EditorView.theme({
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
+  },
+  ".cm-result-input": {
+    color: "var(--amber)",
+    borderColor: "color-mix(in srgb, var(--amber) 55%, transparent)",
+    backgroundColor: "var(--amber-soft)",
+  },
+  ".cm-result-computed": {
+    color: "color-mix(in srgb, var(--accent) 70%, var(--ink))",
+    borderColor: "color-mix(in srgb, var(--accent) 55%, transparent)",
+    backgroundColor: "var(--accent-soft)",
   },
   ".cm-result-error": { color: "var(--danger)", borderColor: "var(--danger)" },
   ".cm-t-comment": { color: "var(--ink-soft)", fontStyle: "italic" },

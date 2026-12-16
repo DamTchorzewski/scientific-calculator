@@ -3,6 +3,7 @@ import type { RateTable } from "./currency";
 import {
   evaluateSheet,
   groupDigits,
+  lineTone,
   SAMPLE_SHEET,
   sheetVariables,
   stripComment,
@@ -104,5 +105,22 @@ describe("scratchpad", () => {
     expect(groupDigits("1234567.891")).toBe("1,234,567.891");
     expect(groupDigits("-1000")).toBe("-1,000");
     expect(groupDigits("1.5e20")).toBe("1.5e20");
+  });
+});
+
+describe("lineTone", () => {
+  const tone = (line: string) => lineTone(line, evaluateSheet([line], { rates })[0]);
+  it("marks a variable set to a plain value as input", () => {
+    expect(tone("netto = 12000 PLN")).toBe("input");
+    expect(tone("tax = 23%")).toBe("input");
+    expect(tone("n = -1000.5")).toBe("input");
+  });
+  it("marks a variable worked out from an expression as computed", () => {
+    expect(tone("a = 2 * (1 + 3)")).toBe("computed");
+  });
+  it("leaves plain lines, comments and errors without a tone", () => {
+    expect(tone("2 + 2")).toBeUndefined();
+    expect(tone("// note")).toBeUndefined();
+    expect(tone("x = (")).toBeUndefined();
   });
 });

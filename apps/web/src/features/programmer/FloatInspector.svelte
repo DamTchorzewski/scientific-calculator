@@ -11,6 +11,9 @@
   } from "@damreboot/calc-engine";
   import { readStored, writeStored } from "$lib/storage";
 
+  /** `pane`: one pane of the workbench, with a title bar and without its own frame. */
+  let { pane = false }: { pane?: boolean } = $props();
+
   const KEY = "calc.float";
   const stored = readStored<{ format?: FloatFormat; text?: string }>(KEY, {});
 
@@ -58,6 +61,13 @@
     floatBytes(bits, format, endian)
       .map((b) => b.toString(16).toUpperCase().padStart(2, "0"))
       .join(" ");
+  /** The bit pattern in base 8 and base 2, grouped for reading (octal in threes, binary in nibbles). */
+  const group = (t: string, size: number) =>
+    t
+      .padStart(Math.ceil(t.length / size) * size, "0")
+      .replace(new RegExp(`(.{${String(size)}})(?=.)`, "g"), "$1 ");
+  const octal = $derived(bits.toString(8).padStart(Math.ceil(layout.bits / 3), "0"));
+  const binary = $derived(group(bits.toString(2).padStart(layout.bits, "0"), 4));
   const shownValue = (v: number) => (Object.is(v, -0) ? "-0" : String(v));
 
   /** Bit position (63 … 0) of each cell, most significant first. */
@@ -120,7 +130,7 @@
   }
 </script>
 
-<section class="inspector" aria-labelledby="float-title">
+<section class="inspector" class:pane aria-labelledby="float-title">
   <div class="head">
     <h2 id="float-title">IEEE-754 inspector</h2>
     <fieldset class="segmented">
@@ -182,6 +192,21 @@
     </p>
   {/if}
 
+  <dl class="readouts" aria-label="Bit pattern">
+    <div class="readout hex">
+      <dt>HEX</dt>
+      <dd data-testid="float-hex">0x{hex(bits, width)}</dd>
+    </div>
+    <div class="readout">
+      <dt>OCT</dt>
+      <dd data-testid="float-oct">{octal}</dd>
+    </div>
+    <div class="readout">
+      <dt>BIN</dt>
+      <dd data-testid="float-bin">{binary}</dd>
+    </div>
+  </dl>
+
   <p class="legend" aria-hidden="true">
     <span class="key sign">sign 1</span>
     <span class="key exponent">exponent {layout.exponent}</span>
@@ -215,50 +240,49 @@
   </div>
   <p class="visually-hidden" role="status" aria-live="polite">{announcement}</p>
 
-  <dl class="facts" data-testid="float-facts">
-    <div>
-      <dt>Stored value</dt>
-      <dd data-testid="float-value">{shownValue(parts.value)}</dd>
-    </div>
-    <div>
-      <dt>Class</dt>
-      <dd>{parts.kind}</dd>
-    </div>
-    <div>
-      <dt>Hex</dt>
-      <dd data-testid="float-hex">0x{hex(bits, width)}</dd>
-    </div>
-    <div>
-      <dt>Sign · exponent · mantissa</dt>
-      <dd>
-        {parts.sign} · {parts.exponentField}
-        <span class="soft">
-          ({parts.kind === "normal" || parts.kind === "subnormal"
-            ? `2^${String(parts.exponent)}`
-            : "special"})
-        </span>
-        · 0x{hex(parts.mantissaField, Math.ceil(layout.mantissa / 4))}
-      </dd>
-    </div>
-    <div class="full">
-      <dt>Exact decimal value</dt>
-      <dd class="exact" data-testid="float-exact">{parts.exact}</dd>
-    </div>
-    {#if delta !== undefined}
-      <div class="full">
-        <dt>Rounding error (stored − typed)</dt>
-        <dd data-testid="float-error-value">{delta}</dd>
+  <svelte:element this={pane ? "details" : "div"} class="more">
+    {#if pane}<summary>Value details</summary>{/if}
+    <dl class="facts" data-testid="float-facts">
+      <div>
+        <dt>Stored value</dt>
+        <dd data-testid="float-value">{shownValue(parts.value)}</dd>
       </div>
-    {/if}
-    <div class="full">
-      <dt>Bytes, big-endian (network order)</dt>
-      <dd data-testid="float-big">{bytes("big")}</dd>
-    </div>
-    <div class="full">
-      <dt>Bytes, little-endian (x86, ARM memory)</dt>
-      <dd data-testid="float-little">{bytes("little")}</dd>
-    </div>
-  </dl>
+      <div>
+        <dt>Class</dt>
+        <dd>{parts.kind}</dd>
+      </div>
+      <div>
+        <dt>Sign · exponent · mantissa</dt>
+        <dd>
+          {parts.sign} · {parts.exponentField}
+          <span class="soft">
+            ({parts.kind === "normal" || parts.kind === "subnormal"
+              ? `2^${String(parts.exponent)}`
+              : "special"})
+          </span>
+          · 0x{hex(parts.mantissaField, Math.ceil(layout.mantissa / 4))}
+        </dd>
+      </div>
+      <div class="full">
+        <dt>Exact decimal value</dt>
+        <dd class="exact" data-testid="float-exact">{parts.exact}</dd>
+      </div>
+      {#if delta !== undefined}
+        <div class="full">
+          <dt>Rounding error (stored − typed)</dt>
+          <dd data-testid="float-error-value">{delta}</dd>
+        </div>
+      {/if}
+      <div class="full">
+        <dt>Bytes, big-endian (network order)</dt>
+        <dd data-testid="float-big">{bytes("big")}</dd>
+      </div>
+      <div class="full">
+        <dt>Bytes, little-endian (x86, ARM memory)</dt>
+        <dd data-testid="float-little">{bytes("little")}</dd>
+      </div>
+    </dl>
+  </svelte:element>
 </section>
 
 <style>
@@ -271,6 +295,38 @@
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
+  }
+  .readouts {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .readout {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+  }
+  .readout.hex {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  .readout dt {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+  .readout dd {
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+  .readout.hex dd {
+    color: var(--ink);
+    font-size: 1.125rem;
   }
   .head {
     display: flex;
@@ -399,10 +455,10 @@
     }
   }
   .bit {
-    min-height: 1.75rem;
+    min-height: 2rem;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--paper);
     color: var(--ink-soft);
     font-family: var(--font-mono);
@@ -451,5 +507,25 @@
   }
   .exact {
     color: var(--amber);
+  }
+
+  .more summary {
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  /* As a workbench pane: the card is the slot's; the title becomes a bar across it. */
+  .pane {
+    height: 100%;
+    padding: 0 1rem 1rem;
+    border: 0;
+    border-radius: 0;
+  }
+  .pane .head {
+    margin: 0 -1rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
   }
 </style>
