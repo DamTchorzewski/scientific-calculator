@@ -64,10 +64,12 @@ const results = StateField.define<DecorationSet>({
       effect.value.forEach((view, index) => {
         if (!view || index >= doc.lines) return;
         const line = doc.line(index + 1);
+        // Placed at the start of the line: a right float set before the text stays on the
+        // line's first row, so a long line wraps around the chip instead of pushing it down.
         builder.add(
-          line.to,
-          line.to,
-          Decoration.widget({ widget: new ResultWidget(view), side: 1 }),
+          line.from,
+          line.from,
+          Decoration.widget({ widget: new ResultWidget(view), side: -1 }),
         );
       });
       next = builder.finish();

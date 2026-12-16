@@ -340,6 +340,14 @@
     return placed;
   });
 
+  /** Left edge of a point's label: beside the point, kept inside the plot on narrow screens. */
+  function tagLeft(x: number, text: string): number {
+    // 0.75rem monospace is about 7.2px a character, plus padding and border.
+    const w = text.length * 7.2 + 18;
+    const left = x + w + 10 > width ? x - w - 10 : x + 10;
+    return Math.max(4, Math.min(left, width - w - 4));
+  }
+
   const description = $derived(
     shown.length === 0
       ? "Empty graph"
@@ -453,8 +461,7 @@
         {#each tags as t, i (i)}
           <span
             class="tag {t.kind}"
-            class:flip={t.left > width * 0.55}
-            style:left="{t.left}px"
+            style:left="{tagLeft(t.left, t.tag)}px"
             style:top="{t.top}px"
             style:--tag={t.marker.color}
             aria-hidden="true"
@@ -772,7 +779,7 @@
   /* Labels on the plot: a chip beside each marked point, in the colour of its series. */
   .tag {
     position: absolute;
-    transform: translate(10px, -130%);
+    transform: translateY(-130%);
     padding: 0.1rem 0.45rem;
     border: 1px solid color-mix(in srgb, var(--tag) 70%, transparent);
     border-radius: 6px;
@@ -783,14 +790,8 @@
     white-space: nowrap;
     pointer-events: none;
   }
-  .tag.flip {
-    transform: translate(calc(-100% - 10px), -130%);
-  }
   .tag.crossing {
-    transform: translate(10px, 30%);
-  }
-  .tag.crossing.flip {
-    transform: translate(calc(-100% - 10px), 30%);
+    transform: translateY(30%);
   }
   .readout {
     position: absolute;
