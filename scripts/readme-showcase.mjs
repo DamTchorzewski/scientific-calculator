@@ -72,7 +72,7 @@ body:before{content:"";position:absolute;inset:0;background-image:linear-gradien
 .dots i.on{background:${p.accent};box-shadow:0 0 8px ${p.accent}}
 `;
 
-const ww = config.showcaseWidth ?? (withPhone ? 1100 : 1150);
+const ww = config.showcaseWidth ?? 1100;
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
 <div class="brand"><img src="${dataUrl(config.logo)}" alt=""><div><b>${esc(config.name)}</b><span>${esc(config.tagline ?? "")}</span></div></div>
 <div class="tag"><i></i><div class="t"><span id="t0"></span><span id="t1"></span></div></div>
