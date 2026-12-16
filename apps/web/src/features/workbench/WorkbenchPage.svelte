@@ -69,7 +69,7 @@
       grid-column: 1 / -1;
     }
   }
-  @media (min-width: 96rem) {
+  @media (min-width: 80rem) {
     .panes {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
       min-height: calc(100dvh - 9.5rem);
