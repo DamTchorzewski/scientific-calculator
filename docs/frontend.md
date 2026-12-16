@@ -24,7 +24,16 @@ display stays dark in both themes. The app is called **Calqo** (`PRODUCT_NAME` i
 
 - One mode a page; `/workbench` puts the scratchpad, the plotter and the IEEE-754 inspector in three columns from
   96rem, two from 64rem (the inspector below), one below that. The page widens to 120rem there.
-- The scratchpad and graph pages take a `pane` prop: an `h2` instead of the `h1`, and no side tools.
+- The scratchpad and graph pages and the IEEE-754 inspector take a `pane` prop: an `h2` instead of the `h1`, no
+  side tools, and a title bar across the card. On the workbench every pane is a card of the same height (the row
+  fills the screen from 96rem), and the plot grows to fill its card.
+- The plotter: functions as chips (swatch, input, show box, remove), the tools as a footer (zoom, reset, trace and
+  the Roots, Intersections and Grid switches), labels beside the marked points and a floating cursor readout on the
+  plot. The labels skip any that would overlap; the full list stays under "Zeros and intersections".
+- Scratchpad result chips: amber for a variable set to a plain value, cyan for one worked out from others
+  (`lineTone` in `src/lib/scratchpad.ts`), neutral for the rest.
+- The inspector shows the bit pattern as HEX (highlighted), OCT and BIN readouts above the bit grid; as a pane its
+  value details fold away.
 - The bit grid sizes itself by its own width (a container query), so it fits a pane and a full page.
 
 ## Type
